@@ -3,7 +3,7 @@
 ## Fix
 
 ```bash
-kubectl -n sim-np apply -f - <<'EOF'
+kubectl apply -f - -n sim-np <<'EOF'
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

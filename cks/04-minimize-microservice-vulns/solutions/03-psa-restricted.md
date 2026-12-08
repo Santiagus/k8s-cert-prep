@@ -12,7 +12,7 @@ kubectl label ns cks-psa-restricted \
 Rejected example (runs as root / missing restricted fields):
 
 ```bash
-kubectl -n cks-psa-restricted run bad --image=nginx:1.25 --restart=Never
+kubectl run bad --image=nginx:1.25 --restart=Never -n cks-psa-restricted
 # expect admission error
 ```
 

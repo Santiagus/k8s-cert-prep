@@ -2,7 +2,7 @@
 
 ```bash
 kubectl create ns cks-setup
-kubectl -n cks-setup run web --image=nginx:1.25 --labels=app=web
+kubectl run web --image=nginx:1.25 --labels=app=web -n cks-setup
 ```
 
 ```yaml

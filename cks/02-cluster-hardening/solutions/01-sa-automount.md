@@ -17,6 +17,6 @@ spec:
 ```bash
 kubectl create ns cks-hard
 kubectl apply -f /tmp/notoken.yaml
-kubectl -n cks-hard exec notoken -- ls /var/run/secrets/kubernetes.io/serviceaccount
+kubectl exec notoken -n cks-hard -- ls /var/run/secrets/kubernetes.io/serviceaccount
 # fails — good
 ```

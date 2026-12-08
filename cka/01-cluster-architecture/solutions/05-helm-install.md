@@ -10,7 +10,7 @@ helm repo update
 
 helm install web bitnami/nginx -n helm-lab
 helm -n helm-lab status web
-kubectl -n helm-lab get pods
+kubectl get pods -n helm-lab
 ```
 
 Cleanup:

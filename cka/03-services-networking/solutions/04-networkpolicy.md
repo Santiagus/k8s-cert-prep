@@ -2,10 +2,10 @@
 
 ```bash
 kubectl create ns policy-lab
-kubectl -n policy-lab run backend --image=nginx:1.25 --labels=role=backend
-kubectl -n policy-lab expose pod backend --port=80 --name=backend
-kubectl -n policy-lab run frontend --image=busybox:1.36 --labels=role=frontend --command -- sleep 3600
-kubectl -n policy-lab run other --image=busybox:1.36 --labels=role=other --command -- sleep 3600
+kubectl run backend --image=nginx:1.25 --labels=role=backend -n policy-lab
+kubectl expose pod backend --port=80 --name=backend -n policy-lab
+kubectl run frontend --image=busybox:1.36 --labels=role=frontend --command -n policy-lab -- sleep 3600
+kubectl run other --image=busybox:1.36 --labels=role=other --command -n policy-lab -- sleep 3600
 ```
 
 ```yaml

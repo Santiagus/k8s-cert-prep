@@ -34,8 +34,8 @@ spec:
         claimName: data-pvc
 EOF
 
-kubectl -n stor-lab get pvc data-pvc
-kubectl -n stor-lab exec data-pod -- touch /data/ok
+kubectl get pvc data-pvc -n stor-lab
+kubectl exec data-pod -n stor-lab -- touch /data/ok
 ```
 
 **Failure modes:** No default StorageClass → Pending forever; provisioner Pod not Ready.

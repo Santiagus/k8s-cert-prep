@@ -2,16 +2,16 @@
 
 ```bash
 kubectl apply -f cka/05-troubleshooting/setup/01-crashloop.yaml
-kubectl -n ts-crash describe pod flaky
-kubectl -n ts-crash logs flaky
+kubectl describe pod flaky -n ts-crash
+kubectl logs flaky -n ts-crash
 # command exits 1 → CrashLoopBackOff
 ```
 
 Fix (delete/recreate or replace Pod — immutable command field):
 
 ```bash
-kubectl -n ts-crash delete pod flaky
-kubectl -n ts-crash run flaky --image=busybox:1.36 --restart=Always --command -- sleep 3600
+kubectl delete pod flaky -n ts-crash
+kubectl run flaky --image=busybox:1.36 --restart=Always --command -n ts-crash -- sleep 3600
 # or apply a corrected Pod YAML with the same name
 ```
 

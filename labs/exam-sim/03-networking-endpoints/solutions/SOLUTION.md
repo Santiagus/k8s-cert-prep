@@ -3,9 +3,9 @@
 ## Diagnose
 
 ```bash
-kubectl -n sim-net get pods --show-labels
-kubectl -n sim-net get svc api -o yaml | grep -A5 selector
-kubectl -n sim-net get endpoints api
+kubectl get pods --show-labels -n sim-net
+kubectl get svc api -o yaml -n sim-net | grep -A5 selector
+kubectl get endpoints api -n sim-net
 # Pods: app=api ; Service: app=api-v2 → no endpoints
 ```
 
@@ -14,8 +14,8 @@ kubectl -n sim-net get endpoints api
 Align selector (fastest):
 
 ```bash
-kubectl -n sim-net patch svc api -p '{"spec":{"selector":{"app":"api"}}}'
-kubectl -n sim-net get endpoints api
+kubectl patch svc api -p '{"spec":{"selector":{"app":"api"}}}' -n sim-net
+kubectl get endpoints api -n sim-net
 ```
 
 Or relabel Pods (worse if Deployment keeps rewriting labels) — prefer fixing the Service.

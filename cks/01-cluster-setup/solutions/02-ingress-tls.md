@@ -3,9 +3,9 @@
 ```bash
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout /tmp/tls.key -out /tmp/tls.crt -subj "/CN=secure.example.com"
-kubectl -n cks-setup create secret tls secure-web-tls --cert=/tmp/tls.crt --key=/tmp/tls.key
-kubectl -n cks-setup create deployment secure-web --image=nginx:1.25
-kubectl -n cks-setup expose deployment secure-web --port=80
+kubectl create secret tls secure-web-tls --cert=/tmp/tls.crt --key=/tmp/tls.key -n cks-setup
+kubectl create deployment secure-web --image=nginx:1.25 -n cks-setup
+kubectl expose deployment secure-web --port=80 -n cks-setup
 ```
 
 ```yaml

@@ -3,9 +3,9 @@
 ## Diagnose
 
 ```bash
-kubectl -n sim-crash get pod web
-kubectl -n sim-crash describe pod web
-kubectl -n sim-crash logs web
+kubectl get pod web -n sim-crash
+kubectl describe pod web -n sim-crash
+kubectl logs web -n sim-crash
 # expect: boom / exit 1 → CrashLoopBackOff
 ```
 
@@ -14,8 +14,8 @@ kubectl -n sim-crash logs web
 Replace the command with a process that stays alive (exam style: delete+recreate or edit).
 
 ```bash
-kubectl -n sim-crash delete pod web --force --grace-period=0
-kubectl -n sim-crash apply -f - <<'EOF'
+kubectl delete pod web --force --grace-period=0 -n sim-crash
+kubectl apply -f - -n sim-crash <<'EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -29,7 +29,7 @@ spec:
       image: busybox:1.36
       command: ["sh", "-c", "echo ok; sleep 3600"]
 EOF
-kubectl -n sim-crash wait --for=condition=Ready pod/web --timeout=60s
+kubectl wait --for=condition=Ready pod/web --timeout=60s -n sim-crash
 ```
 
 Alternatively keep an HTTP server:

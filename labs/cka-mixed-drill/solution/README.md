@@ -5,7 +5,7 @@ One fast path. Adjust image tags if your mirror differs.
 ```bash
 kubectl create ns drill
 
-kubectl -n drill create configmap shop-cfg --from-literal=SHOP_MODE=sale
+kubectl create configmap shop-cfg --from-literal=SHOP_MODE=sale -n drill
 
 # PVC first
 cat <<'EOF' | kubectl apply -f -
@@ -22,7 +22,7 @@ spec:
 EOF
 
 # Deployment with env + volume (1 replica for RWO)
-kubectl -n drill create deployment shop --image=nginx:1.25 --replicas=1 --dry-run=client -o yaml > /tmp/shop.yaml
+kubectl create deployment shop --image=nginx:1.25 --replicas=1 --dry-run=client -o yaml -n drill > /tmp/shop.yaml
 # Edit /tmp/shop.yaml: add resources.requests, envFrom/configMapRef, volume + volumeMount
 # Or apply the manifest below.
 ```
@@ -104,12 +104,12 @@ spec:
 ```
 
 ```bash
-kubectl -n drill expose deployment shop --port=80 --target-port=80 --name=shop
+kubectl expose deployment shop --port=80 --target-port=80 --name=shop -n drill
 # if Service not in the multi-doc apply above
 
-kubectl -n drill rollout status deploy/shop
-kubectl -n drill exec deploy/shop -- printenv SHOP_MODE
-kubectl -n drill get pvc shop-data
+kubectl rollout status deploy/shop -n drill
+kubectl exec deploy/shop -n drill -- printenv SHOP_MODE
+kubectl get pvc shop-data -n drill
 ```
 
 **Common failure:** PVC Pending — confirm default StorageClass from kind-bootstrap. Multi-replica + RWO → attach errors; keep replicas at 1 for this drill.

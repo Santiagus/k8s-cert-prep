@@ -3,7 +3,7 @@
 Easiest path that stays Ready under read-only root FS: switch to pause and set hardening fields.
 
 ```bash
-kubectl -n sim-sc apply -f - <<'EOF'
+kubectl apply -f - -n sim-sc <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -35,7 +35,7 @@ spec:
             runAsUser: 65532
 EOF
 
-kubectl -n sim-sc rollout status deploy/api
+kubectl rollout status deploy/api -n sim-sc
 ./labs/exam-sim/09-securitycontext-harden/verify.sh
 ```
 

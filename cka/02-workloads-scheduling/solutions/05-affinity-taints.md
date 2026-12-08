@@ -39,7 +39,7 @@ spec:
 
 ```bash
 kubectl apply -f /tmp/ssd-pod.yaml
-kubectl -n sched-lab get pod ssd-pod -o wide
+kubectl get pod ssd-pod -o wide -n sched-lab
 
 # cleanup
 kubectl taint node "$NODE" dedicated=storage:NoSchedule-

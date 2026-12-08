@@ -2,7 +2,7 @@
 
 ```bash
 kubectl create ns cks-runtime --dry-run=client -o yaml | kubectl apply -f -
-kubectl -n cks-runtime apply -f - <<'EOF'
+kubectl apply -f - -n cks-runtime <<'EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -20,7 +20,7 @@ kubectl get pods -A -o json | jq -r '
   | select(.spec.containers[]?.securityContext.privileged == true)
   | "\(.metadata.namespace)/\(.metadata.name)"'
 
-kubectl -n cks-runtime delete pod risky
+kubectl delete pod risky -n cks-runtime
 ```
 
 Remediation: fix the owning Deployment/DaemonSet template; enforce PSA restricted or admission policy so it cannot return.

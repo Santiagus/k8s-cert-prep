@@ -2,8 +2,8 @@
 
 ```bash
 kubectl create ns cks-setup --dry-run=client -o yaml | kubectl apply -f -
-kubectl -n cks-setup run backend --image=nginx:1.25 --labels=app=backend
-kubectl -n cks-setup run client --image=busybox:1.36 --labels=app=client --command -- sleep 3600
+kubectl run backend --image=nginx:1.25 --labels=app=backend -n cks-setup
+kubectl run client --image=busybox:1.36 --labels=app=client --command -n cks-setup -- sleep 3600
 ```
 
 ```yaml

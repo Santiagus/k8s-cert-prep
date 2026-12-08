@@ -7,7 +7,7 @@ kubectl create ns kust-lab
 
 kubectl apply -k cka/01-cluster-architecture/manifests/kustomize-demo/
 
-kubectl -n kust-lab get deploy,svc
+kubectl get deploy,svc -n kust-lab
 # demo-web Deployment and Service
 ```
 

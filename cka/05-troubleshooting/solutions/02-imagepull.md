@@ -2,13 +2,13 @@
 
 ```bash
 kubectl apply -f cka/05-troubleshooting/setup/02-imagepull.yaml
-kubectl -n ts-pull describe pod bad-image
+kubectl describe pod bad-image -n ts-pull
 # Failed to pull image … not found
 ```
 
 ```bash
-kubectl -n ts-pull delete pod bad-image
-kubectl -n ts-pull run bad-image --image=nginx:1.25
+kubectl delete pod bad-image -n ts-pull
+kubectl run bad-image --image=nginx:1.25 -n ts-pull
 ```
 
 Or `kubectl set image` on a Deployment — here the object is a bare Pod, so recreate/replace.

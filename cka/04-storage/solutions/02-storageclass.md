@@ -46,7 +46,7 @@ spec:
         claimName: retain-pvc
 EOF
 
-kubectl -n stor-lab get pvc retain-pvc
+kubectl get pvc retain-pvc -n stor-lab
 ```
 
 **Failure modes:** Wrong provisioner string; expecting Immediate bind with WaitForFirstConsumer before a Pod exists.

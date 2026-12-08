@@ -2,12 +2,12 @@
 
 ```bash
 kubectl apply -f cka/05-troubleshooting/setup/04-pending.yaml
-kubectl -n ts-pend describe pod heavy
+kubectl describe pod heavy -n ts-pend
 # Insufficient cpu — request "100" means 100 cores
 ```
 
 ```bash
-kubectl -n ts-pend delete pod heavy
+kubectl delete pod heavy -n ts-pend
 ```
 
 Recreate with e.g. `cpu: 50m`:

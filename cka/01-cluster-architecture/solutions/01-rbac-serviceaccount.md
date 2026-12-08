@@ -2,15 +2,15 @@
 
 ```bash
 kubectl create ns rbac-lab
-kubectl -n rbac-lab create sa deployer
+kubectl create sa deployer -n rbac-lab
 
-kubectl -n rbac-lab create role deployer \
+kubectl create role deployer \
   --verb=get,list,watch,create,update,patch,delete \
-  --resource=pods,deployments,deployments/scale
+  --resource=pods,deployments,deployments/scale -n rbac-lab
 
-kubectl -n rbac-lab create rolebinding deployer \
+kubectl create rolebinding deployer \
   --role=deployer \
-  --serviceaccount=rbac-lab:deployer
+  --serviceaccount=rbac-lab:deployer -n rbac-lab
 
 kubectl auth can-i create deployments --as=system:serviceaccount:rbac-lab:deployer -n rbac-lab
 # yes

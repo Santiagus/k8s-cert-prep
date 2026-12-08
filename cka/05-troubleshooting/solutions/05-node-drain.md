@@ -2,17 +2,17 @@
 
 ```bash
 kubectl create ns ts-drain
-kubectl -n ts-drain create deployment move --image=nginx:1.25 --replicas=3
-kubectl -n ts-drain rollout status deploy/move
+kubectl create deployment move --image=nginx:1.25 --replicas=3 -n ts-drain
+kubectl rollout status deploy/move -n ts-drain
 
-NODE=$(kubectl -n ts-drain get pods -o jsonpath='{.items[0].spec.nodeName}')
+NODE=$(kubectl get pods -o jsonpath='{.items[0].spec.nodeName}' -n ts-drain)
 echo "$NODE"
 
 kubectl cordon "$NODE"
 kubectl get node "$NODE"   # SchedulingDisabled
 
 kubectl drain "$NODE" --ignore-daemonsets --delete-emptydir-data
-kubectl -n ts-drain get pods -o wide
+kubectl get pods -o wide -n ts-drain
 
 kubectl uncordon "$NODE"
 ```

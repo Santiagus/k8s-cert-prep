@@ -1,8 +1,8 @@
 # Solution 04 — Reclaim policy behavior
 
 ```bash
-kubectl -n stor-lab delete pod static-pod --wait=false 2>/dev/null || true
-kubectl -n stor-lab delete pvc static-pvc
+kubectl delete pod static-pod --wait=false -n stor-lab 2>/dev/null || true
+kubectl delete pvc static-pvc -n stor-lab
 
 kubectl get pv static-pv
 # Phase should be Released when reclaimPolicy is Retain

@@ -2,7 +2,7 @@
 
 ```bash
 kubectl create ns hpa-lab
-kubectl -n hpa-lab create deployment api --image=nginx:1.25 --replicas=2 --dry-run=client -o yaml > /tmp/api.yaml
+kubectl create deployment api --image=nginx:1.25 --replicas=2 --dry-run=client -o yaml -n hpa-lab > /tmp/api.yaml
 ```
 
 Add under the container:
@@ -18,10 +18,10 @@ resources:
 ```bash
 kubectl apply -f /tmp/api.yaml
 
-kubectl -n hpa-lab autoscale deployment api --min=2 --max=5 --cpu-percent=70
+kubectl autoscale deployment api --min=2 --max=5 --cpu-percent=70 -n hpa-lab
 # creates HPA named api
 
-kubectl -n hpa-lab get hpa api
+kubectl get hpa api -n hpa-lab
 ```
 
 Optional Metrics Server on kind: follow [kubernetes-sigs/metrics-server](https://github.com/kubernetes-sigs/metrics-server) kind instructions (often need `--kubelet-insecure-tls`). Without metrics, HPA still exists but may show `<unknown>` current CPU.

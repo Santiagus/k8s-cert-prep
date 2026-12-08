@@ -4,12 +4,12 @@ Install controller first (kind example — see kind ingress docs):
 
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
-kubectl -n ingress-nginx rollout status deploy/ingress-nginx-controller
+kubectl rollout status deploy/ingress-nginx-controller -n ingress-nginx
 ```
 
 ```bash
-kubectl -n net-lab create deployment web --image=nginx:1.25 2>/dev/null || true
-kubectl -n net-lab expose deployment web --port=80 2>/dev/null || true
+kubectl create deployment web --image=nginx:1.25 -n net-lab 2>/dev/null || true
+kubectl expose deployment web --port=80 -n net-lab 2>/dev/null || true
 ```
 
 ```yaml
@@ -35,7 +35,7 @@ spec:
 
 ```bash
 kubectl apply -f /tmp/web-ing.yaml
-kubectl -n net-lab get ing web-ing
+kubectl get ing web-ing -n net-lab
 ```
 
 **Failure modes:** Missing IngressClass; controller not Ready; wrong Service name/port.

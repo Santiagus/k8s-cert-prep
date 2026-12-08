@@ -11,8 +11,8 @@ Ensure backend exists:
 
 ```bash
 kubectl create ns net-lab 2>/dev/null || true
-kubectl -n net-lab create deployment web --image=nginx:1.25 2>/dev/null || true
-kubectl -n net-lab expose deployment web --port=80 2>/dev/null || true
+kubectl create deployment web --image=nginx:1.25 -n net-lab 2>/dev/null || true
+kubectl expose deployment web --port=80 -n net-lab 2>/dev/null || true
 ```
 
 ```yaml
@@ -56,7 +56,7 @@ spec:
 
 ```bash
 kubectl apply -f /tmp/gateway.yaml
-kubectl -n net-lab get gateway,httproute
+kubectl get gateway,httproute -n net-lab
 ```
 
 Without a real controller, Gateway status may stay Pending — object authoring is still the learning goal. For traffic tests, install an OSS Gateway implementation and set `controllerName` accordingly.

@@ -3,14 +3,14 @@
 ```bash
 kubectl create ns batch-lab
 
-kubectl -n batch-lab create job pi --image=busybox:1.36 -- echo done
-kubectl -n batch-lab wait --for=condition=complete job/pi --timeout=60s
+kubectl create job pi --image=busybox:1.36 -n batch-lab -- echo done
+kubectl wait --for=condition=complete job/pi --timeout=60s -n batch-lab
 
-kubectl -n batch-lab create cronjob tick --image=busybox:1.36 \
-  --schedule="*/5 * * * *" -- /bin/sh -c 'date; echo tick'
+kubectl create cronjob tick --image=busybox:1.36 \
+  --schedule="*/5 * * * *" -n batch-lab -- /bin/sh -c 'date; echo tick'
 
-kubectl -n batch-lab get job pi
-kubectl -n batch-lab get cronjob tick -o wide
+kubectl get job pi -n batch-lab
+kubectl get cronjob tick -o wide -n batch-lab
 ```
 
 **Failure modes:** Cron schedule quoting; Job image needing a real command (`--` separator).

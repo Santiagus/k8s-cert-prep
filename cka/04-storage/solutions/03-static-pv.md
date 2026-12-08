@@ -50,7 +50,7 @@ spec:
 EOF
 
 kubectl get pv static-pv
-kubectl -n stor-lab get pvc static-pvc
+kubectl get pvc static-pvc -n stor-lab
 ```
 
 Match **capacity**, **accessModes**, and **storageClassName** between PV and PVC.

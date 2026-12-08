@@ -14,9 +14,9 @@
 NS=sim-mixed
 
 # PVC: storageClassName often immutable → recreate
-kubectl -n "$NS" delete deploy checkout
-kubectl -n "$NS" delete pvc checkout-data
-kubectl -n "$NS" apply -f - <<'EOF'
+kubectl delete deploy checkout -n "$NS"
+kubectl delete pvc checkout-data -n "$NS"
+kubectl apply -f - -n "$NS" <<'EOF'
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -30,7 +30,7 @@ spec:
   storageClassName: local-path
 EOF
 
-kubectl -n "$NS" apply -f - <<'EOF'
+kubectl apply -f - -n "$NS" <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -66,8 +66,8 @@ spec:
             claimName: checkout-data
 EOF
 
-kubectl -n "$NS" patch svc checkout -p '{"spec":{"selector":{"app":"checkout"}}}'
-kubectl -n "$NS" rollout status deploy/checkout --timeout=120s
+kubectl patch svc checkout -p '{"spec":{"selector":{"app":"checkout"}}}' -n "$NS"
+kubectl rollout status deploy/checkout --timeout=120s -n "$NS"
 ```
 
 ## Verify

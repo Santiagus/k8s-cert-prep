@@ -3,16 +3,16 @@
 ## Diagnose
 
 ```bash
-kubectl -n sim-rbac get sa,role,rolebinding
-kubectl -n sim-rbac describe role auditor-role
-kubectl -n sim-rbac describe rolebinding auditor-binding
+kubectl get sa,role,rolebinding -n sim-rbac
+kubectl describe role auditor-role -n sim-rbac
+kubectl describe rolebinding auditor-binding -n sim-rbac
 kubectl auth can-i list pods --as=system:serviceaccount:sim-rbac:auditor -n sim-rbac
 ```
 
 ## Fix
 
 ```bash
-kubectl -n sim-rbac apply -f - <<'EOF'
+kubectl apply -f - -n sim-rbac <<'EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:

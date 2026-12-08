@@ -2,8 +2,8 @@
 
 ```bash
 # Fix Pod automount (recreate — field is immutable on many clusters)
-kubectl -n sim-saharden delete pod worker --wait=true
-kubectl -n sim-saharden apply -f - <<'EOF'
+kubectl delete pod worker --wait=true -n sim-saharden
+kubectl apply -f - -n sim-saharden <<'EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -18,7 +18,7 @@ spec:
 EOF
 
 # Fix Role + RoleBinding
-kubectl -n sim-saharden apply -f - <<'EOF'
+kubectl apply -f - -n sim-saharden <<'EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:

@@ -2,7 +2,7 @@
 
 ```bash
 kubectl create ns cks-sys --dry-run=client -o yaml | kubectl apply -f -
-kubectl -n cks-sys apply -f - <<'EOF'
+kubectl apply -f - -n cks-sys <<'EOF'
 apiVersion: v1
 kind: Pod
 metadata:

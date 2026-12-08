@@ -4,9 +4,9 @@
 
 ```bash
 kubectl get sc
-kubectl -n sim-store describe pvc db-data
+kubectl describe pvc db-data -n sim-store
 # storageClassName: fake-storage → no provisioner
-kubectl -n sim-store describe pod db
+kubectl describe pod db -n sim-store
 ```
 
 ## Fix
@@ -16,9 +16,9 @@ Point the PVC at the default class from kind-bootstrap (`local-path`), or omit `
 PVC `storageClassName` is immutable on many versions — delete and recreate the PVC (and Pod if needed):
 
 ```bash
-kubectl -n sim-store delete pod db
-kubectl -n sim-store delete pvc db-data
-kubectl -n sim-store apply -f - <<'EOF'
+kubectl delete pod db -n sim-store
+kubectl delete pvc db-data -n sim-store
+kubectl apply -f - -n sim-store <<'EOF'
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -49,7 +49,7 @@ spec:
       persistentVolumeClaim:
         claimName: db-data
 EOF
-kubectl -n sim-store wait --for=condition=Ready pod/db --timeout=120s
+kubectl wait --for=condition=Ready pod/db --timeout=120s -n sim-store
 ```
 
 ## Verify
