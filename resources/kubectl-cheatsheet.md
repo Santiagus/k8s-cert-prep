@@ -2,6 +2,18 @@
 
 Official: [kubectl quick reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/). Prefer `kubectl --help` and `kubectl explain` over memorizing schemas.
 
+## Alias and completion
+
+The exam shell is bash, and it does not load your dotfiles. Set this in the exam terminal after it starts. Set it again after `ssh` to a node.
+
+```bash
+alias k=kubectl
+source <(kubectl completion bash)
+complete -F __start_kubectl k
+```
+
+If `source <(kubectl completion bash)` errors, the image has no `bash-completion`. Keep the alias and type the full commands. Do not spend time installing packages.
+
 ## Context & namespaces
 
 ```bash

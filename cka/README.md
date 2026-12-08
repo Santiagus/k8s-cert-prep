@@ -20,4 +20,4 @@ Certified Kubernetes Administrator prep. Domain weights from the [CNCF CKA page]
 - [04 Storage](04-storage/notes.md) — volumes, PV/PVC, StorageClass, dynamic provisioning
 - [05 Troubleshooting](05-troubleshooting/notes.md) — cluster, node, and application failure diagnosis
 
-Each topic has `notes.md`, `tasks/`, and `solutions/`.
+Each topic has `notes.md`, `tasks/`, and `solutions/`. Follow them in order from [docs/study-guide.md](../docs/study-guide.md): notes, then tasks, then solutions, then the matching exam sim.

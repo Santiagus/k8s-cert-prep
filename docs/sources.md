@@ -49,6 +49,13 @@ Link and practice against these; write your own tasks in this repo rather than p
 - [killercoda](https://killercoda.com/) — free browser scenarios (community + vendor); use as warm-up, not as content to dump here
 - Community “CKA practice” repos on GitHub — treat as inspiration only; keep this tree original
 
+## Courses (external — link only, do not copy into this repo)
+
+Watch the section that matches the domain you are on, then do that domain’s tasks. Ordered path: [study-guide.md](study-guide.md).
+
+- [Certified Kubernetes Administrator (CKA) with Practice Tests (Udemy)](https://www.udemy.com/course/certified-kubernetes-administrator-with-practice-tests/learn/lecture/14224074?start=0#overview) — Mumshad Mannambeth / KodeKloud. Paid. The URL opens lecture `14224074`.
+- [YouTube lecture](https://www.youtube.com/watch?v=l57xKN6OBhY) — free companion video for the same style of walkthrough.
+
 ## Paid optional (disclosed)
 
 - [Killer.sh](https://killer.sh/) CKA / CKS simulators — typically **included with the exam voucher** for a limited window; otherwise paid. Excellent mock environments; **do not** copy scenarios into this public repo.

@@ -6,10 +6,13 @@ Personal study repo for the **Certified Kubernetes Administrator (CKA)** and **C
 
 ## Navigation
 
+Start at **[docs/study-guide.md](docs/study-guide.md)**. It is the ordered path (setup → notes → tasks → solutions → exam sim). The table below is the map of references that guide points at.
+
 | Path | Purpose |
 |------|---------|
+| [docs/study-guide.md](docs/study-guide.md) | **Follow this** — what to do next, and which file is the reference |
 | [docs/curriculum.md](docs/curriculum.md) | Official domains mapped to folders |
-| [docs/sources.md](docs/sources.md) | Official docs, free/OSS tools, paid optional disclosure |
+| [docs/sources.md](docs/sources.md) | Official docs, courses, free/OSS tools, paid optional disclosure |
 | [cka/](cka/) | CKA domains — notes, tasks, solutions |
 | [cks/](cks/) | CKS domains — notes + starter tasks |
 | [shared/](shared/) | Cross-exam reference material |
@@ -43,7 +46,7 @@ Assumes ~5 focused sessions/week after work. Adjust to your calendar; **Troubles
 | 7 | Mixed timed sims + build-from-scratch lab + weak-topic redo | [exam-sim 05](labs/exam-sim/05-mixed-broken-stack/), [cka-mixed-drill](labs/cka-mixed-drill/) |
 | 8 | Mock under time (optional Killer.sh via voucher); light review | [labs/exam-sim/](labs/exam-sim/), [resources/exam-tips.md](resources/exam-tips.md) |
 
-**How to practice each domain:** read `notes.md` → attempt `tasks/` without spoilers → compare `solutions/` → jot gaps back into notes → run the matching [exam-sim](labs/exam-sim/) under its timebox (`setup.sh` → fix → `verify.sh`).
+**How to practice each domain:** the procedure (including the storage example) is in [docs/study-guide.md](docs/study-guide.md): `notes.md` → `tasks/` without spoilers → `solutions/` → gaps back into notes → matching [exam-sim](labs/exam-sim/) (`setup.sh` → fix → `verify.sh`).
 
 ## After CKA → CKS
 
