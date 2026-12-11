@@ -29,13 +29,14 @@ kind can host everyday `kubectl` drills. For a node-local exam command that the 
 
 ## Namespace flag
 
-Put `-n` or `--namespace` at the end of every `kubectl` command you write, in chat and in repo files.
+Put `-n` or `--namespace` at the end of every command that takes a namespace. That includes `kubectl`, `helm`, and any other CLI with the same flag. Do this in chat and in repo files.
 
 ```bash
-kubectl get pods -A | grep nginx
+kubectl get pods -n helm-lab
+helm status web -n helm-lab
 ```
 
-When the line contains `--`, that separator ends the kubectl flags and the rest is the container command. The namespace flag is the last kubectl flag, immediately before `--`.
+When the line contains `--`, that separator ends the client flags and the rest is the program the client runs (a container command for `kubectl exec` or `kubectl run`). The namespace flag is the last client flag, immediately before `--`.
 
 ```bash
 kubectl exec nginx -n app -- printenv
@@ -68,7 +69,7 @@ kubectl exec nginx -n app -- printenv
 ## Anti-patterns
 
 - Solving a node-local exam task with `docker exec`, `crictl`, or `kubectl exec` into a static Pod.
-- Placing `-n` / `--namespace` before the verb or in the middle of the command.
+- Placing `-n` / `--namespace` before the verb, or anywhere except the end of the client flags.
 - Teaching only hand-written YAML for objects that imperatives cover.
 - Notes that require memorizing every field of common resources.
 - Solutions that skip verification commands.

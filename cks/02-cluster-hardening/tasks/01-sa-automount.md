@@ -28,6 +28,6 @@ Set `spec.automountServiceAccountToken: false`. `kubectl explain pod.spec.automo
 ## Verify
 
 ```bash
-kubectl -n cks-hard exec notoken -- ls /var/run/secrets/kubernetes.io/serviceaccount
+kubectl exec notoken -n cks-hard -- ls /var/run/secrets/kubernetes.io/serviceaccount
 # expect failure / no directory
 ```

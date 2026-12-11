@@ -30,6 +30,6 @@ Use the full `nginx@sha256:…` string, not `:1.25`. One Gaps line: `:latest` mo
 ## Verify
 
 ```bash
-kubectl -n cks-supply get deploy pinned -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+kubectl get deploy pinned -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}' -n cks-supply
 # must contain @sha256:
 ```

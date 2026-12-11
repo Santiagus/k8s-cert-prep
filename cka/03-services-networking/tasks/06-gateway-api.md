@@ -32,8 +32,8 @@ A controller is optional for this task. On the exam, install one only if the que
 
 ```bash
 kubectl get gatewayclass cka-example
-kubectl -n net-lab get gateway shop-gw
-kubectl -n net-lab get httproute shop-route -o yaml
+kubectl get gateway shop-gw -n net-lab
+kubectl get httproute shop-route -o yaml -n net-lab
 ```
 
 Docs: [Gateway API](https://gateway-api.sigs.k8s.io/).

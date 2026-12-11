@@ -12,7 +12,7 @@ Make Service `store` route to its Deployment Pods.
 
 ```bash
 kubectl apply -f cka/05-troubleshooting/setup/03-service-endpoints.yaml
-kubectl -n ts-svc rollout status deploy/store
+kubectl rollout status deploy/store -n ts-svc
 ```
 
 ## Requirements
@@ -37,6 +37,6 @@ Fix `spec.selector` only. `kubectl explain service.spec.selector`. Then the Veri
 ## Verify
 
 ```bash
-kubectl -n ts-svc get endpoints store
-kubectl -n ts-svc run tmp --rm -it --restart=Never --image=busybox:1.36 -- wget -qO- http://store
+kubectl get endpoints store -n ts-svc
+kubectl run tmp --rm -it --restart=Never --image=busybox:1.36 -n ts-svc -- wget -qO- http://store
 ```

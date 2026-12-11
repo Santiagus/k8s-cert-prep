@@ -25,5 +25,5 @@ kind nodes often have no AppArmor. A correct manifest is enough here; note wheth
 ## Verify
 
 ```bash
-kubectl -n cks-sys get pod apparmor-pod -o yaml | grep -i apparmor
+kubectl get pod apparmor-pod -o yaml -n cks-sys | grep -i apparmor
 ```

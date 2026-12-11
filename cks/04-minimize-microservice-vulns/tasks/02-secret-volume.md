@@ -26,5 +26,5 @@ Add a Secret volume at `/etc/db` with `readOnly: true`. Copy from [Secrets as fi
 ## Verify
 
 ```bash
-kubectl -n cks-psa exec <pod> -- cat /etc/db/password
+kubectl exec <pod -n cks-psa > -- cat /etc/db/password
 ```

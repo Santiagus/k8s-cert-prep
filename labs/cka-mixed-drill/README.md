@@ -31,11 +31,11 @@ Clarify for this lab: use **1 replica** when mounting the RWO PVC to avoid multi
 ## Success criteria
 
 ```bash
-kubectl -n drill get deploy shop
-kubectl -n drill get svc shop
-kubectl -n drill get pvc shop-data
-kubectl -n drill exec deploy/shop -- printenv SHOP_MODE   # expect: sale
-kubectl -n drill exec deploy/shop -- ls /data
+kubectl get deploy shop -n drill
+kubectl get svc shop -n drill
+kubectl get pvc shop-data -n drill
+kubectl exec deploy/shop -n drill -- printenv SHOP_MODE   # expect: sale
+kubectl exec deploy/shop -n drill -- ls /data
 ```
 
 ## After the timer

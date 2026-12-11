@@ -9,7 +9,7 @@ NS=sim-np
 echo "Setting up incomplete NetworkPolicy state in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -77,11 +77,11 @@ wait_pods_ready "${NS}" "app=frontend" 90
 wait_pods_ready "${NS}" "app=backend" 90
 
 # Ensure no leftover policies
-kubectl -n "${NS}" delete networkpolicy --all --ignore-not-found >/dev/null 2>&1 || true
+kubectl delete networkpolicy --all --ignore-not-found -n "${NS}" >/dev/null 2>&1 || true
 
 echo
 echo "Initial state (expect Ready apps, no NetworkPolicies):"
-kubectl -n "${NS}" get deploy,svc,networkpolicy
+kubectl get deploy,svc,networkpolicy -n "${NS}"
 echo
 echo "Setup complete. Add NetworkPolicies, then run: ./labs/exam-sim/07-networkpolicy/verify.sh"
 echo "Note: kindnet may not enforce policies; verify checks object correctness."

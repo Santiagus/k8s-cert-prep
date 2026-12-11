@@ -30,6 +30,6 @@ kindnet does not enforce this. The exam CNI does.
 ## Verify
 
 ```bash
-kubectl -n cks-setup get netpol allow-client-to-backend -o yaml
-kubectl -n cks-setup describe netpol allow-client-to-backend
+kubectl get netpol allow-client-to-backend -o yaml -n cks-setup
+kubectl describe netpol allow-client-to-backend -n cks-setup
 ```

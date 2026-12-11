@@ -26,6 +26,6 @@ Set `readOnlyRootFilesystem: true` on the container. `kubectl explain pod.spec.c
 ## Verify
 
 ```bash
-kubectl -n cks-runtime get pod <name> -o jsonpath='{.spec.containers[0].securityContext.readOnlyRootFilesystem}'
+kubectl get pod <name -n cks-runtime > -o jsonpath='{.spec.containers[0].securityContext.readOnlyRootFilesystem}'
 # true
 ```

@@ -30,6 +30,6 @@ kindnet does not enforce the policy. The exam CNI does. The object is still what
 ## Verify
 
 ```bash
-kubectl -n cks-setup get netpol
-kubectl -n cks-setup describe netpol default-deny-ingress
+kubectl get netpol -n cks-setup
+kubectl describe netpol default-deny-ingress -n cks-setup
 ```

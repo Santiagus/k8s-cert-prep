@@ -35,6 +35,6 @@ The exam cluster usually has Metrics Server, so current CPU can show a number. T
 ## Verify
 
 ```bash
-kubectl -n hpa-lab get deploy api -o yaml | grep -A5 resources
-kubectl -n hpa-lab get hpa api
+kubectl get deploy api -o yaml -n hpa-lab | grep -A5 resources
+kubectl get hpa api -n hpa-lab
 ```

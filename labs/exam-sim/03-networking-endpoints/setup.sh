@@ -9,7 +9,7 @@ NS=sim-net
 echo "Setting up broken state in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -47,6 +47,6 @@ wait_pods_ready "${NS}" "app=api" 90
 
 echo
 echo "Initial state (expect Ready pods, empty endpoints):"
-kubectl -n "${NS}" get deploy,pods,svc,endpoints
+kubectl get deploy,pods,svc,endpoints -n "${NS}"
 echo
 echo "Setup complete. Fix the Service/labels, then run: ./labs/exam-sim/03-networking-endpoints/verify.sh"

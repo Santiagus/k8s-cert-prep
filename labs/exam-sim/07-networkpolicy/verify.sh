@@ -15,8 +15,8 @@ check_netpol_exists "${NS}" allow-frontend-to-backend
 check_netpol_exists "${NS}" allow-backend-dns
 
 # default-deny: should select all pods and deny ingress (empty ingress or policyTypes Ingress with no rules)
-deny_types="$(kubectl -n "${NS}" get networkpolicy default-deny -o jsonpath='{.spec.policyTypes[*]}' 2>/dev/null || echo "")"
-deny_sel="$(kubectl -n "${NS}" get networkpolicy default-deny -o jsonpath='{.spec.podSelector}' 2>/dev/null || echo "")"
+deny_types="$(kubectl get networkpolicy default-deny -o jsonpath='{.spec.policyTypes[*]}' -n "${NS}" 2>/dev/null || echo "")"
+deny_sel="$(kubectl get networkpolicy default-deny -o jsonpath='{.spec.podSelector}' -n "${NS}" 2>/dev/null || echo "")"
 if echo "${deny_types}" | grep -qi Ingress; then
   pass "default-deny includes Ingress policyType"
 else
@@ -30,9 +30,9 @@ else
 fi
 
 # allow-frontend-to-backend: targets backend, from frontend, port 80
-to_sel="$(kubectl -n "${NS}" get networkpolicy allow-frontend-to-backend -o jsonpath='{.spec.podSelector.matchLabels.app}' 2>/dev/null || echo "")"
-from_sel="$(kubectl -n "${NS}" get networkpolicy allow-frontend-to-backend -o jsonpath='{.spec.ingress[*].from[*].podSelector.matchLabels.app}' 2>/dev/null || echo "")"
-ports="$(kubectl -n "${NS}" get networkpolicy allow-frontend-to-backend -o jsonpath='{.spec.ingress[*].ports[*].port}' 2>/dev/null || echo "")"
+to_sel="$(kubectl get networkpolicy allow-frontend-to-backend -o jsonpath='{.spec.podSelector.matchLabels.app}' -n "${NS}" 2>/dev/null || echo "")"
+from_sel="$(kubectl get networkpolicy allow-frontend-to-backend -o jsonpath='{.spec.ingress[*].from[*].podSelector.matchLabels.app}' -n "${NS}" 2>/dev/null || echo "")"
+ports="$(kubectl get networkpolicy allow-frontend-to-backend -o jsonpath='{.spec.ingress[*].ports[*].port}' -n "${NS}" 2>/dev/null || echo "")"
 if [[ "${to_sel}" == "backend" ]]; then
   pass "allow-frontend-to-backend selects app=backend"
 else
@@ -50,9 +50,9 @@ else
 fi
 
 # allow-backend-dns: egress 53 udp/tcp for backend
-dns_sel="$(kubectl -n "${NS}" get networkpolicy allow-backend-dns -o jsonpath='{.spec.podSelector.matchLabels.app}' 2>/dev/null || echo "")"
-dns_types="$(kubectl -n "${NS}" get networkpolicy allow-backend-dns -o jsonpath='{.spec.policyTypes[*]}' 2>/dev/null || echo "")"
-dns_ports="$(kubectl -n "${NS}" get networkpolicy allow-backend-dns -o jsonpath='{.spec.egress[*].ports[*].port}' 2>/dev/null || echo "")"
+dns_sel="$(kubectl get networkpolicy allow-backend-dns -o jsonpath='{.spec.podSelector.matchLabels.app}' -n "${NS}" 2>/dev/null || echo "")"
+dns_types="$(kubectl get networkpolicy allow-backend-dns -o jsonpath='{.spec.policyTypes[*]}' -n "${NS}" 2>/dev/null || echo "")"
+dns_ports="$(kubectl get networkpolicy allow-backend-dns -o jsonpath='{.spec.egress[*].ports[*].port}' -n "${NS}" 2>/dev/null || echo "")"
 if [[ "${dns_sel}" == "backend" ]]; then
   pass "allow-backend-dns selects app=backend"
 else

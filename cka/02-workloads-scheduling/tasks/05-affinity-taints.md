@@ -40,7 +40,7 @@ When finished: `kubectl taint node <worker> dedicated=storage:NoSchedule-`.
 ## Verify
 
 ```bash
-kubectl -n sched-lab get pod ssd-pod -o wide
+kubectl get pod ssd-pod -o wide -n sched-lab
 # NODE should be the worker you labeled
 ```
 

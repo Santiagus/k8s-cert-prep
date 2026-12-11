@@ -29,5 +29,5 @@ kindnet will not enforce these. If you also need the cluster DNS Service IP, not
 ## Verify
 
 ```bash
-kubectl -n cks-setup get netpol default-deny-egress allow-web-dns -o yaml
+kubectl get netpol default-deny-egress allow-web-dns -o yaml -n cks-setup
 ```

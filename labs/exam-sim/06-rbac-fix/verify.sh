@@ -8,7 +8,7 @@ NS=sim-rbac
 
 check_ns_exists "${NS}"
 
-if kubectl -n "${NS}" get sa auditor >/dev/null 2>&1; then
+if kubectl get sa auditor -n "${NS}" >/dev/null 2>&1; then
   pass "serviceaccount auditor exists"
 else
   fail "serviceaccount auditor missing"
@@ -19,7 +19,7 @@ check_sa_can "${NS}" auditor list pods
 check_sa_cannot "${NS}" auditor delete pods
 
 # Prefer Role not ClusterRole for this drill (soft check)
-if kubectl -n "${NS}" get role auditor-role >/dev/null 2>&1 || kubectl -n "${NS}" get role -o name 2>/dev/null | grep -q .; then
+if kubectl get role auditor-role -n "${NS}" >/dev/null 2>&1 || kubectl get role -o name -n "${NS}" 2>/dev/null | grep -q .; then
   pass "namespaced Role present for sim-rbac"
 else
   # ClusterRole is acceptable if least-privilege still holds via can-i checks above

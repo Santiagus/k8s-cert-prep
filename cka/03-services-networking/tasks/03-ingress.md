@@ -32,5 +32,5 @@ kubectl create ingress web-ing --class=nginx --rule="shop.example.com/*=web:80" 
 ## Verify
 
 ```bash
-kubectl -n net-lab get ing web-ing -o yaml
+kubectl get ing web-ing -o yaml -n net-lab
 ```

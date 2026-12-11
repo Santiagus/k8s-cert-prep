@@ -9,7 +9,7 @@ NS=sim-wl
 echo "Setting up broken state in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -41,6 +41,6 @@ EOF
 
 echo
 echo "Initial state (expect ImagePullBackOff / not Ready):"
-kubectl -n "${NS}" get deploy,pods,cm
+kubectl get deploy,pods,cm -n "${NS}"
 echo
 echo "Setup complete. Fix the Deployment, then run: ./labs/exam-sim/02-workloads-rollout/verify.sh"

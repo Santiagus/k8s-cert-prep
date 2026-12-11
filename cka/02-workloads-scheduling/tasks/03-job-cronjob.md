@@ -32,6 +32,6 @@ kubectl create cronjob tick --image=busybox:1.36 --schedule="*/5 * * * *" -n bat
 ## Verify
 
 ```bash
-kubectl -n batch-lab get job pi
-kubectl -n batch-lab get cronjob tick -o wide
+kubectl get job pi -n batch-lab
+kubectl get cronjob tick -o wide -n batch-lab
 ```

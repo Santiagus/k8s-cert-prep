@@ -33,6 +33,6 @@ Events say the requests do not fit the node. Resource requests are immutable on 
 ## Verify
 
 ```bash
-kubectl -n ts-pend describe pod heavy | grep -A5 Events
-kubectl -n ts-pend get pod heavy
+kubectl describe pod heavy -n ts-pend | grep -A5 Events
+kubectl get pod heavy -n ts-pend
 ```

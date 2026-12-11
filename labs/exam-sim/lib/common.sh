@@ -58,7 +58,7 @@ wait_pods_ready() {
   local ns="$1"
   local selector="$2"
   local timeout="${3:-120}"
-  kubectl -n "${ns}" wait --for=condition=Ready pod -l "${selector}" --timeout="${timeout}s" 2>/dev/null || true
+  kubectl wait --for=condition=Ready pod -l "${selector}" --timeout="${timeout}s" -n "${ns}" 2>/dev/null || true
 }
 
 # ---- verify helpers (do not exit early; tally FAILS) ----
@@ -76,18 +76,18 @@ check_deploy_ready() {
   local ns="$1"
   local name="$2"
   local want_replicas="${3:-}"
-  if ! kubectl -n "${ns}" get deploy "${name}" >/dev/null 2>&1; then
+  if ! kubectl get deploy "${name}" -n "${ns}" >/dev/null 2>&1; then
     fail "deployment ${ns}/${name} missing"
     return
   fi
   local ready desired
-  ready="$(kubectl -n "${ns}" get deploy "${name}" -o jsonpath='{.status.readyReplicas}' 2>/dev/null || echo 0)"
-  desired="$(kubectl -n "${ns}" get deploy "${name}" -o jsonpath='{.status.replicas}' 2>/dev/null || echo 0)"
+  ready="$(kubectl get deploy "${name}" -o jsonpath='{.status.readyReplicas}' -n "${ns}" 2>/dev/null || echo 0)"
+  desired="$(kubectl get deploy "${name}" -o jsonpath='{.status.replicas}' -n "${ns}" 2>/dev/null || echo 0)"
   ready="${ready:-0}"
   desired="${desired:-0}"
   if [[ -n "${want_replicas}" ]]; then
     local spec
-    spec="$(kubectl -n "${ns}" get deploy "${name}" -o jsonpath='{.spec.replicas}')"
+    spec="$(kubectl get deploy "${name}" -o jsonpath='{.spec.replicas}' -n "${ns}")"
     if [[ "${spec}" != "${want_replicas}" ]]; then
       fail "deployment ${ns}/${name} replicas=${spec}, want ${want_replicas}"
       return
@@ -104,10 +104,10 @@ check_pod_ready() {
   local ns="$1"
   local name="$2"
   local phase
-  phase="$(kubectl -n "${ns}" get pod "${name}" -o jsonpath='{.status.phase}' 2>/dev/null || echo MISSING)"
+  phase="$(kubectl get pod "${name}" -o jsonpath='{.status.phase}' -n "${ns}" 2>/dev/null || echo MISSING)"
   if [[ "${phase}" == "Running" ]]; then
     local ready
-    ready="$(kubectl -n "${ns}" get pod "${name}" -o jsonpath='{.status.containerStatuses[0].ready}' 2>/dev/null || echo false)"
+    ready="$(kubectl get pod "${name}" -o jsonpath='{.status.containerStatuses[0].ready}' -n "${ns}" 2>/dev/null || echo false)"
     if [[ "${ready}" == "true" ]]; then
       pass "pod ${ns}/${name} Ready"
     else
@@ -123,7 +123,7 @@ check_pods_ready_by_label() {
   local selector="$2"
   local min="${3:-1}"
   local count
-  count="$(kubectl -n "${ns}" get pods -l "${selector}" --field-selector=status.phase=Running -o jsonpath='{range .items[?(@.status.containerStatuses[0].ready==true)]}{.metadata.name}{"\n"}{end}' 2>/dev/null | grep -c . || true)"
+  count="$(kubectl get pods -l "${selector}" --field-selector=status.phase=Running -o jsonpath='{range .items[?(@.status.containerStatuses[0].ready==true)]}{.metadata.name}{"\n"}{end}' -n "${ns}" 2>/dev/null | grep -c . || true)"
   if [[ "${count}" -ge "${min}" ]]; then
     pass "pods -l ${selector} Ready count=${count} (>=${min})"
   else
@@ -134,7 +134,7 @@ check_pods_ready_by_label() {
 check_svc_exists() {
   local ns="$1"
   local name="$2"
-  if kubectl -n "${ns}" get svc "${name}" >/dev/null 2>&1; then
+  if kubectl get svc "${name}" -n "${ns}" >/dev/null 2>&1; then
     pass "service ${ns}/${name} exists"
   else
     fail "service ${ns}/${name} missing"
@@ -146,9 +146,9 @@ check_endpoints_nonempty() {
   local name="$2"
   local addrs
   # Prefer EndpointSlice; fall back to Endpoints.
-  addrs="$(kubectl -n "${ns}" get endpointslices -l kubernetes.io/service-name="${name}" -o jsonpath='{.items[*].endpoints[*].addresses[*]}' 2>/dev/null || true)"
+  addrs="$(kubectl get endpointslices -l kubernetes.io/service-name="${name}" -o jsonpath='{.items[*].endpoints[*].addresses[*]}' -n "${ns}" 2>/dev/null || true)"
   if [[ -z "${addrs}" ]]; then
-    addrs="$(kubectl -n "${ns}" get endpoints "${name}" -o jsonpath='{.subsets[*].addresses[*].ip}' 2>/dev/null || true)"
+    addrs="$(kubectl get endpoints "${name}" -o jsonpath='{.subsets[*].addresses[*].ip}' -n "${ns}" 2>/dev/null || true)"
   fi
   if [[ -n "${addrs}" ]]; then
     pass "service ${ns}/${name} has endpoints"
@@ -161,7 +161,7 @@ check_pvc_bound() {
   local ns="$1"
   local name="$2"
   local phase
-  phase="$(kubectl -n "${ns}" get pvc "${name}" -o jsonpath='{.status.phase}' 2>/dev/null || echo MISSING)"
+  phase="$(kubectl get pvc "${name}" -o jsonpath='{.status.phase}' -n "${ns}" 2>/dev/null || echo MISSING)"
   if [[ "${phase}" == "Bound" ]]; then
     pass "pvc ${ns}/${name} Bound"
   else
@@ -175,7 +175,7 @@ check_cm_key() {
   local key="$3"
   local want="$4"
   local got
-  got="$(kubectl -n "${ns}" get configmap "${name}" -o jsonpath="{.data.${key}}" 2>/dev/null || echo "")"
+  got="$(kubectl get configmap "${name}" -o jsonpath="{.data.${key}}" -n "${ns}" 2>/dev/null || echo "")"
   if [[ "${got}" == "${want}" ]]; then
     pass "configmap ${ns}/${name} ${key}=${want}"
   else
@@ -216,7 +216,7 @@ check_sa_cannot() {
 check_netpol_exists() {
   local ns="$1"
   local name="$2"
-  if kubectl -n "${ns}" get networkpolicy "${name}" >/dev/null 2>&1; then
+  if kubectl get networkpolicy "${name}" -n "${ns}" >/dev/null 2>&1; then
     pass "networkpolicy ${ns}/${name} exists"
   else
     fail "networkpolicy ${ns}/${name} missing"

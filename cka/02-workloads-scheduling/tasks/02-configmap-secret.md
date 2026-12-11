@@ -38,6 +38,6 @@ Edit `consumer.yaml`: env `LOG_LEVEL` from the ConfigMap, Secret volume at `/etc
 ## Verify
 
 ```bash
-kubectl -n cfg-lab exec consumer -- printenv LOG_LEVEL
-kubectl -n cfg-lab exec consumer -- cat /etc/creds/token
+kubectl exec consumer -n cfg-lab -- printenv LOG_LEVEL
+kubectl exec consumer -n cfg-lab -- cat /etc/creds/token
 ```

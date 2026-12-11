@@ -9,14 +9,14 @@ NS=sim-saharden
 check_ns_exists "${NS}"
 check_pod_ready "${NS}" worker
 
-am="$(kubectl -n "${NS}" get pod worker -o jsonpath='{.spec.automountServiceAccountToken}' 2>/dev/null || echo "")"
+am="$(kubectl get pod worker -o jsonpath='{.spec.automountServiceAccountToken}' -n "${NS}" 2>/dev/null || echo "")"
 if [[ "${am}" == "false" ]]; then
   pass "worker automountServiceAccountToken=false"
 else
   fail "worker automountServiceAccountToken='${am}', want false"
 fi
 
-if kubectl -n "${NS}" get sa secret-reader >/dev/null 2>&1; then
+if kubectl get sa secret-reader -n "${NS}" >/dev/null 2>&1; then
   pass "serviceaccount secret-reader exists"
 else
   fail "serviceaccount secret-reader missing"

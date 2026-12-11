@@ -9,7 +9,7 @@ Competencies: Pod connectivity; NetworkPolicy; Service types & Endpoints; Gatewa
 - [ ] Ingress resource + controller concepts
 - [ ] Gateway API basics (GatewayClass / Gateway / HTTPRoute) — curriculum includes this
 - [ ] NetworkPolicy: ingress/egress, podSelector, namespaceSelector, ipBlock
-- [ ] CoreDNS ConfigMap troubleshooting (`kubectl -n kube-system edit cm coredns`)
+- [ ] CoreDNS ConfigMap troubleshooting (`kubectl edit cm coredns -n kube-system`)
 
 ## High-value commands
 
@@ -17,7 +17,7 @@ Competencies: Pod connectivity; NetworkPolicy; Service types & Endpoints; Gatewa
 kubectl expose deploy/web --port=80 --target-port=80
 kubectl get svc,endpoints,ing,netpol,gateway,httproute -A
 kubectl run tmp --rm -it --restart=Never --image=busybox:1.36 -- nslookup kubernetes.default
-kubectl -n kube-system get cm coredns -o yaml
+kubectl get cm coredns -o yaml -n kube-system
 ```
 
 ## Doc links

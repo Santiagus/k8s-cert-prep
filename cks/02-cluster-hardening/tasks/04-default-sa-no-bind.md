@@ -33,5 +33,5 @@ Set `serviceAccountName: app-sa`. `kubectl explain pod.spec.serviceAccountName`.
 ```bash
 kubectl auth can-i get configmaps --as=system:serviceaccount:cks-hard:app-sa -n cks-hard
 kubectl auth can-i get configmaps --as=system:serviceaccount:cks-hard:default -n cks-hard
-kubectl -n cks-hard get pod app -o jsonpath='{.spec.serviceAccountName}{"\n"}'
+kubectl get pod app -o jsonpath='{.spec.serviceAccountName}{"\n"}' -n cks-hard
 ```

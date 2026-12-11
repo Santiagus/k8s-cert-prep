@@ -37,8 +37,8 @@ Then the Verify `auth can-i` lines. Expect `yes` in `rbac-lab` and `no` in `defa
 ## Verify
 
 ```bash
-kubectl -n rbac-lab get sa deployer
-kubectl -n rbac-lab get role,rolebinding
+kubectl get sa deployer -n rbac-lab
+kubectl get role,rolebinding -n rbac-lab
 kubectl auth can-i create deployments --as=system:serviceaccount:rbac-lab:deployer -n rbac-lab
 kubectl auth can-i create deployments --as=system:serviceaccount:rbac-lab:deployer -n default
 ```

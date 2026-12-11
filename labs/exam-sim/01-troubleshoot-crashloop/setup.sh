@@ -9,7 +9,7 @@ NS=sim-crash
 echo "Setting up broken state in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -27,6 +27,6 @@ EOF
 
 echo
 echo "Initial state (expect CrashLoopBackOff after a few seconds):"
-kubectl -n "${NS}" get pod web -o wide || true
+kubectl get pod web -o wide -n "${NS}" || true
 echo
 echo "Setup complete. Fix the Pod, then run: ./labs/exam-sim/01-troubleshoot-crashloop/verify.sh"

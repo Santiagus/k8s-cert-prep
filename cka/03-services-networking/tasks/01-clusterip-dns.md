@@ -33,6 +33,6 @@ kubectl run tmp --rm -it --restart=Never --image=busybox:1.36 -n net-lab -- wget
 ## Verify
 
 ```bash
-kubectl -n net-lab get svc web
-kubectl -n net-lab run tmp --rm -it --restart=Never --image=busybox:1.36 -- wget -qO- http://web
+kubectl get svc web -n net-lab
+kubectl run tmp --rm -it --restart=Never --image=busybox:1.36 -n net-lab -- wget -qO- http://web
 ```

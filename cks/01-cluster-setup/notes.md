@@ -17,12 +17,12 @@ Competencies: NetworkPolicies for cluster access; CIS-style review of etcd/kubel
 
 ```bash
 kubectl create ns secure
-kubectl -n secure apply -f netpol.yaml
-kubectl -n secure get netpol -o wide
+kubectl apply -f netpol.yaml -n secure
+kubectl get netpol -o wide -n secure
 kubectl explain networkpolicy.spec --recursive
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout tls.key -out tls.crt -subj "/CN=secure.example.com"
-kubectl -n secure create secret tls web-tls --cert=tls.crt --key=tls.key
+kubectl create secret tls web-tls --cert=tls.crt --key=tls.key -n secure
 # On control plane (kubeadm): inspect /etc/kubernetes/manifests/kube-apiserver.yaml
 ```
 

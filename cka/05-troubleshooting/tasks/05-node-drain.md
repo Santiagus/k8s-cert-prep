@@ -15,7 +15,7 @@ Safely evacuate a worker node and restore it.
 
 ```bash
 kubectl create ns ts-drain
-kubectl -n ts-drain create deployment move --image=nginx:1.25 --replicas=3
+kubectl create deployment move --image=nginx:1.25 --replicas=3 -n ts-drain
 ```
 
 ## Requirements
@@ -42,5 +42,5 @@ Drain works through the API on kind and on the exam. No ssh.
 
 ```bash
 kubectl get nodes
-kubectl -n ts-drain get pods -o wide
+kubectl get pods -o wide -n ts-drain
 ```

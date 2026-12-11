@@ -32,5 +32,5 @@ Add an `emptyDir` only if the image writes (`busybox` sleep does not). `kubectl 
 ## Verify
 
 ```bash
-kubectl -n cks-runtime get pod immutable -o jsonpath='{.spec.containers[0].securityContext}'
+kubectl get pod immutable -o jsonpath='{.spec.containers[0].securityContext}' -n cks-runtime
 ```

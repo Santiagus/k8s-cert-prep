@@ -9,7 +9,7 @@ NS=sim-sc
 echo "Setting up insecure SecurityContext drill in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:

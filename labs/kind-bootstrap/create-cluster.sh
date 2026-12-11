@@ -27,7 +27,7 @@ fi
 echo "Installing local-path-provisioner (default StorageClass)…"
 kubectl apply -f "${LOCAL_PATH_URL}"
 # Wait briefly for the deployment; ignore timeout failures so script stays usable offline after apply.
-kubectl -n local-path-storage rollout status deploy/local-path-provisioner --timeout=120s || true
+kubectl rollout status deploy/local-path-provisioner --timeout=120s -n local-path-storage || true
 kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}' 2>/dev/null || true
 
 echo

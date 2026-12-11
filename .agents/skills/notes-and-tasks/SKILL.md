@@ -32,6 +32,7 @@ Load this skill when writing or restructuring study content under any topic fold
 
 - Relative links only.
 - Prefer imperative kubectl in solutions when that matches exam style (see `kubectl-exam`).
+- Put `-n` / `--namespace` at the end of `kubectl`, `helm`, and any other command that takes a namespace (see `kubectl-exam`).
 - Update `docs/sources.md` when a new durable official/public link is worth keeping.
 
 ## Verification

@@ -11,7 +11,7 @@ recreate_ns "${NS}"
 
 # Intentionally NO pod-security labels yet.
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:

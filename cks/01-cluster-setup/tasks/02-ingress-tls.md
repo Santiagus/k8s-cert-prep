@@ -33,6 +33,6 @@ kubectl create ingress secure-web --class=nginx --rule="secure.example.com/*=sec
 ## Verify
 
 ```bash
-kubectl -n cks-setup get secret secure-web-tls
-kubectl -n cks-setup get ing secure-web -o yaml
+kubectl get secret secure-web-tls -n cks-setup
+kubectl get ing secure-web -o yaml -n cks-setup
 ```

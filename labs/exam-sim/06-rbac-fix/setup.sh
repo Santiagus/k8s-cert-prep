@@ -9,7 +9,7 @@ NS=sim-rbac
 echo "Setting up broken RBAC in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: v1
 kind: ServiceAccount
 metadata:

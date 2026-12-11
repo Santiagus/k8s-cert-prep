@@ -25,6 +25,6 @@ kind has no cloud metadata service. The exam grades the same object. Do not expe
 ## Verify
 
 ```bash
-kubectl -n cks-setup get netpol deny-metadata -o yaml
+kubectl get netpol deny-metadata -o yaml -n cks-setup
 # confirm except or explicit deny targeting 169.254.169.254/32
 ```

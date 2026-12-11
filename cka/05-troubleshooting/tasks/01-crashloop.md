@@ -34,6 +34,6 @@ The command exits. A Pod container command cannot be edited in place. `kubectl g
 ## Verify
 
 ```bash
-kubectl -n ts-crash get pod flaky
-kubectl -n ts-crash logs flaky
+kubectl get pod flaky -n ts-crash
+kubectl logs flaky -n ts-crash
 ```

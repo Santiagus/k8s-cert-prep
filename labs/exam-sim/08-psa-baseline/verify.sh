@@ -23,7 +23,7 @@ else
   pass "namespace warn unset or non-baseline (enforce is what blocks)"
 fi
 
-hostnet="$(kubectl -n "${NS}" get deploy web -o jsonpath='{.spec.template.spec.hostNetwork}' 2>/dev/null || echo MISSING)"
+hostnet="$(kubectl get deploy web -o jsonpath='{.spec.template.spec.hostNetwork}' -n "${NS}" 2>/dev/null || echo MISSING)"
 if [[ "${hostnet}" == "true" ]]; then
   fail "deployment web still has hostNetwork=true"
 else

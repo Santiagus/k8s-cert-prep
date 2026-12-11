@@ -35,7 +35,7 @@ kind-bootstrap and a typical exam cluster both have a default StorageClass when 
 ## Verify
 
 ```bash
-kubectl -n stor-lab get pvc data-pvc
-kubectl -n stor-lab exec data-pod -- touch /data/ok
-kubectl -n stor-lab exec data-pod -- ls /data
+kubectl get pvc data-pvc -n stor-lab
+kubectl exec data-pod -n stor-lab -- touch /data/ok
+kubectl exec data-pod -n stor-lab -- ls /data
 ```

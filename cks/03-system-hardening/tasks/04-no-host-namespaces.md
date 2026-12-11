@@ -28,6 +28,6 @@ For the bad pattern, dry-run a Pod with `hostNetwork: true`. kind without a Pod 
 ## Verify
 
 ```bash
-kubectl -n cks-sys get pod isolated -o jsonpath='{.spec.hostNetwork} {.spec.hostPID} {.spec.hostIPC}{"\n"}'
+kubectl get pod isolated -o jsonpath='{.spec.hostNetwork} {.spec.hostPID} {.spec.hostIPC}{"\n"}' -n cks-sys
 # expect empty/false
 ```

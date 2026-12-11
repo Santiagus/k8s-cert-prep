@@ -18,12 +18,12 @@ Competencies: behavioral detection; threat investigation; immutability at runtim
 # Audit policy lives on control plane; sketch locally first
 kubectl explain --api-version=audit.k8s.io/v1 policy
 # Immutability
-kubectl -n runtime patch pod X --type=json -p='[…]'   # or re-apply YAML
+kubectl patch pod X --type=json -p='[…]' -n runtime   # or re-apply YAML
 # Hunt suspicious Pods
 kubectl get pods -A -o json | jq '.items[] | select(.spec.hostNetwork==true) | .metadata'
 kubectl get pods -A -o json | jq '.items[] | select(.spec.containers[].securityContext.privileged==true)'
 # Falco (if installed)
-kubectl -n falco logs -l app.kubernetes.io/name=falco --tail=50
+kubectl logs -l app.kubernetes.io/name=falco --tail=50 -n falco
 ```
 
 ## Mental model

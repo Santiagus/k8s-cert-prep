@@ -9,7 +9,7 @@ NS=sim-mixed
 echo "Setting up broken multi-defect state in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -69,6 +69,6 @@ EOF
 
 echo
 echo "Initial state (expect Pending / ImagePull / empty endpoints):"
-kubectl -n "${NS}" get deploy,pods,svc,pvc,cm
+kubectl get deploy,pods,svc,pvc,cm -n "${NS}"
 echo
 echo "Setup complete. Fix all defects, then run: ./labs/exam-sim/05-mixed-broken-stack/verify.sh"

@@ -26,5 +26,5 @@ On the container securityContext: `allowPrivilegeEscalation: false` and `capabil
 ## Verify
 
 ```bash
-kubectl -n cks-sys get pod no-escalation -o jsonpath='{.spec.containers[0].securityContext}'
+kubectl get pod no-escalation -o jsonpath='{.spec.containers[0].securityContext}' -n cks-sys
 ```

@@ -37,7 +37,7 @@ Then fix the Pod the same way as task 01, or delete the namespace if it is alrea
 ## Verify
 
 ```bash
-kubectl -n ts-crash logs flaky --previous
+kubectl logs flaky --previous -n ts-crash
 test -s flaky-previous.txt
 ```
 

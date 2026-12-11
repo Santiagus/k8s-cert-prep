@@ -27,6 +27,6 @@ On the container: `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `capa
 ## Verify
 
 ```bash
-kubectl -n cks-sys get pod hardened
-kubectl -n cks-sys get pod hardened -o jsonpath='{.spec.containers[0].securityContext}'
+kubectl get pod hardened -n cks-sys
+kubectl get pod hardened -o jsonpath='{.spec.containers[0].securityContext}' -n cks-sys
 ```

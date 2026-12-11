@@ -36,5 +36,5 @@ PVC `retain-pvc` in `stor-lab`: 500Mi, RWO, `storageClassName: cka-local` (same 
 
 ```bash
 kubectl get sc cka-local -o yaml
-kubectl -n stor-lab get pvc retain-pvc
+kubectl get pvc retain-pvc -n stor-lab
 ```

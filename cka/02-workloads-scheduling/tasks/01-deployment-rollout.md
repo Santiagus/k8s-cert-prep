@@ -37,7 +37,7 @@ kubectl rollout undo deployment/web -n work-lab
 ## Verify
 
 ```bash
-kubectl -n work-lab rollout history deploy/web
-kubectl -n work-lab get pods -o jsonpath='{range .items[*]}{.spec.containers[0].image}{"\n"}{end}'
+kubectl rollout history deploy/web -n work-lab
+kubectl get pods -o jsonpath='{range .items[*]}{.spec.containers[0].image}{"\n"}{end}' -n work-lab
 # expect nginx:1.25 after rollback
 ```

@@ -14,7 +14,7 @@ if ! kubectl get sc >/dev/null 2>&1; then
   echo "Warning: no StorageClasses found. Run ./labs/kind-bootstrap/create-cluster.sh" >&2
 fi
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -50,7 +50,7 @@ EOF
 
 echo
 echo "Initial state (expect PVC Pending, Pod Pending):"
-kubectl -n "${NS}" get pvc,pod
+kubectl get pvc,pod -n "${NS}"
 kubectl get sc
 echo
 echo "Setup complete. Fix storage binding, then run: ./labs/exam-sim/04-storage-pvc/verify.sh"

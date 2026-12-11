@@ -37,7 +37,7 @@ kind often cannot reach `<nodeIP>:30080` from the host. The exam grades the Serv
 ## Verify
 
 ```bash
-kubectl -n net-lab get svc web-node -o yaml | grep -A3 ports
+kubectl get svc web-node -o yaml -n net-lab | grep -A3 ports
 ```
 
 (From a kind node, traffic to `<nodeIP>:30080` may work depending on networking; API object correctness is the primary check.)

@@ -33,6 +33,6 @@ Events show the bad image. `kubectl set image` does not apply to a bare Pod. Exp
 ## Verify
 
 ```bash
-kubectl -n ts-pull describe pod bad-image | tail -n 20
-kubectl -n ts-pull get pod bad-image
+kubectl describe pod bad-image -n ts-pull | tail -n 20
+kubectl get pod bad-image -n ts-pull
 ```

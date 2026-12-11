@@ -11,14 +11,14 @@ check_pvc_bound "${NS}" db-data
 check_pod_ready "${NS}" db
 
 # Mount path exists
-if kubectl -n "${NS}" exec db -- ls /data >/dev/null 2>&1; then
+if kubectl exec db -n "${NS}" -- ls /data >/dev/null 2>&1; then
   pass "pod db can ls /data"
 else
   fail "pod db cannot access /data mount"
 fi
 
 # Claim name still wired
-claim="$(kubectl -n "${NS}" get pod db -o jsonpath='{.spec.volumes[?(@.persistentVolumeClaim)].persistentVolumeClaim.claimName}' 2>/dev/null || echo "")"
+claim="$(kubectl get pod db -o jsonpath='{.spec.volumes[?(@.persistentVolumeClaim)].persistentVolumeClaim.claimName}' -n "${NS}" 2>/dev/null || echo "")"
 if [[ "${claim}" == "db-data" ]]; then
   pass "pod db mounts claim db-data"
 else

@@ -26,6 +26,6 @@ Add an `emptyDir` volume at `/data`. `kubectl explain pod.spec.volumes.emptyDir`
 ## Verify
 
 ```bash
-kubectl -n cks-psa get pod scratch -o jsonpath='{.spec.volumes[*]}{"\n"}'
-kubectl -n cks-psa exec scratch -- sh -c 'echo hi > /data/x && cat /data/x'
+kubectl get pod scratch -o jsonpath='{.spec.volumes[*]}{"\n"}' -n cks-psa
+kubectl exec scratch -n cks-psa -- sh -c 'echo hi > /data/x && cat /data/x'
 ```

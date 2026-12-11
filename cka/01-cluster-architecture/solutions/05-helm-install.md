@@ -9,14 +9,14 @@ helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo update
 
 helm install web bitnami/nginx -n helm-lab
-helm -n helm-lab status web
+helm status web -n helm-lab
 kubectl get pods -n helm-lab
 ```
 
 Cleanup:
 
 ```bash
-helm -n helm-lab uninstall web
+helm uninstall web -n helm-lab
 ```
 
 **Failure modes:** Forgetting `-n`; repo add URL outdated; PVC pending if chart expects a StorageClass — set chart values or use bootstrap default SC.

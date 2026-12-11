@@ -29,6 +29,6 @@ The PV is created from the candidate shell on the exam too. `DirectoryOrCreate` 
 
 ```bash
 kubectl get pv static-pv
-kubectl -n stor-lab get pvc static-pvc
+kubectl get pvc static-pvc -n stor-lab
 # STATUS Bound; VOLUME static-pv
 ```

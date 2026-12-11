@@ -9,7 +9,7 @@ NS=sim-saharden
 echo "Setting up SA/RBAC harden drill in namespace ${NS}…"
 recreate_ns "${NS}"
 
-kubectl -n "${NS}" apply -f - <<'EOF'
+kubectl apply -f - -n "${NS}" <<'EOF'
 apiVersion: v1
 kind: ServiceAccount
 metadata:

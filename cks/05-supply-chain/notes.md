@@ -20,7 +20,7 @@ trivy image nginx:1.25
 trivy image --severity HIGH,CRITICAL nginx:1.25
 trivy config deploy.yaml
 # Digest pin example
-kubectl -n supply set image deploy/web web=nginx@sha256:<digest>
+kubectl set image deploy/web web=nginx@sha256:<digest -n supply >
 # Cosign (local)
 cosign verify --key cosign.pub <image>   # or keyless OIDC flows per Sigstore docs
 ```

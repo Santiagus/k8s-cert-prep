@@ -40,10 +40,10 @@ kindnet does not enforce NetworkPolicy. The exam CNI does. Here, a correct objec
 ## Verify
 
 ```bash
-kubectl -n policy-lab get netpol
+kubectl get netpol -n policy-lab
 # with enforcing CNI:
-kubectl -n policy-lab exec frontend -- wget -qO- --timeout=2 http://backend
-kubectl -n policy-lab exec other -- wget -qO- --timeout=2 http://backend   # should fail
+kubectl exec frontend -n policy-lab -- wget -qO- --timeout=2 http://backend
+kubectl exec other -n policy-lab -- wget -qO- --timeout=2 http://backend   # should fail
 ```
 
 Create a ClusterIP Service named `backend` if you use the Service DNS name.

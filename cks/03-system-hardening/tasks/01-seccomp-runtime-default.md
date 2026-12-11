@@ -28,5 +28,5 @@ Under `spec.securityContext`: `seccompProfile.type: RuntimeDefault`. Copy from [
 ## Verify
 
 ```bash
-kubectl -n cks-sys get pod seccomp-pod -o yaml | grep -A2 seccompProfile
+kubectl get pod seccomp-pod -o yaml -n cks-sys | grep -A2 seccompProfile
 ```

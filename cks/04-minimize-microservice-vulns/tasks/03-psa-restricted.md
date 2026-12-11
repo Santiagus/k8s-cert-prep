@@ -25,5 +25,5 @@ A root nginx Pod is rejected. For `ok`, dry-run `nginxinc/nginx-unprivileged:1.2
 
 ```bash
 kubectl get ns cks-psa-restricted --show-labels
-kubectl -n cks-psa-restricted get pod ok
+kubectl get pod ok -n cks-psa-restricted
 ```

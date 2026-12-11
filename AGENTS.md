@@ -52,12 +52,13 @@ The candidate shell has `kubectl`. Work on a node's filesystem (etcd snapshot, s
 
 kind is only the local cluster. When a kind node cannot run the exam command, say so in one line and still give the exam command. Do not replace it with `docker exec`, `crictl`, or `kubectl exec` into a static Pod.
 
-## kubectl commands
+## Namespace flag
 
-Put the namespace flag at the end of every `kubectl` command (`-n` or `--namespace`). When the line contains `--`, put the flag immediately before it so the container command does not receive it.
+Put `-n` or `--namespace` at the end of every command that takes a namespace (`kubectl`, `helm`, and any other CLI with that flag). When the line contains `--`, put the flag immediately before it so the command after `--` does not receive it.
 
 ```bash
-kubectl get pods -A | grep nginx
+kubectl get pods -n helm-lab
+helm status web -n helm-lab
 kubectl exec nginx -n app -- printenv
 ```
 

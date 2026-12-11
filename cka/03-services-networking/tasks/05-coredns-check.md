@@ -34,7 +34,7 @@ If lookup fails, check Service `kube-dns` in `kube-system`, then `kubectl logs -
 ## Verify
 
 ```bash
-kubectl -n kube-system get pods -l k8s-app=kube-dns
-kubectl -n kube-system get cm coredns
+kubectl get pods -l k8s-app=kube-dns -n kube-system
+kubectl get cm coredns -n kube-system
 kubectl run dns-test --rm -it --restart=Never --image=busybox:1.36 -- nslookup kubernetes.default.svc.cluster.local
 ```

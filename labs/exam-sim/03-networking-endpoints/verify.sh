@@ -11,7 +11,7 @@ check_deploy_ready "${NS}" api
 check_svc_exists "${NS}" api
 check_endpoints_nonempty "${NS}" api
 
-port="$(kubectl -n "${NS}" get svc api -o jsonpath='{.spec.ports[0].port}' 2>/dev/null || echo "")"
+port="$(kubectl get svc api -o jsonpath='{.spec.ports[0].port}' -n "${NS}" 2>/dev/null || echo "")"
 if [[ "${port}" == "80" ]]; then
   pass "service api port=80"
 else
