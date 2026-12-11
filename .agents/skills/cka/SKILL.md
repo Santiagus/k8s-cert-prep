@@ -26,12 +26,14 @@ Weights and folders: [`docs/curriculum.md`](../../../docs/curriculum.md). Index:
 3. Add practice prompts under `tasks/` without spoilers.
 4. Put worked answers and manifests under `solutions/`.
 5. Prefer studying CKA domains before CKS (CKA is a CKS sit prerequisite).
+6. Solve and explain tasks with the exam terminal procedure in the `kubectl-exam` skill.
 
 ## Anti-patterns
 
 - Editing every CKA topic in one PR.
 - Copying paid simulator scenarios into the tree.
 - Putting multi-domain timed drills here — those belong in `labs/`.
+- Teaching a kind-only command path for a task the exam runs on the node.
 
 ## Verification
 

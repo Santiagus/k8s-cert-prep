@@ -41,7 +41,7 @@ This is a **study-domain** repo: no milestone protocol. Scope by cert domain, to
 | [`cks`](skills/cks/SKILL.md) | CKS domain notes/tasks/solutions |
 | [`labs`](skills/labs/SKILL.md) | Multi-topic / timed scenarios under `labs/` |
 | [`notes-and-tasks`](skills/notes-and-tasks/SKILL.md) | Formatting `notes.md`, `tasks/`, `solutions/` |
-| [`kubectl-exam`](skills/kubectl-exam/SKILL.md) | Exam-day kubectl/YAML habits and timeboxing |
+| [`kubectl-exam`](skills/kubectl-exam/SKILL.md) | Exam-terminal procedure, kubectl/YAML habits, timeboxing |
 
 Keep the skill set small (≤7). Add a skill only when a recurring convention does not fit an existing one.
 

@@ -1,11 +1,45 @@
 ---
 name: kubectl-exam
-description: Exam-day kubectl and YAML habits — imperative-first, dry-run YAML, timeboxing, and what not to memorize.
+description: CKA/CKS exam-terminal procedure — ssh to the node, etcdctl on the control-plane host, imperative kubectl, namespace flag at the end, and what not to memorize. Use when solving or writing a cert task, not kind-only workarounds.
 ---
 
 # kubectl exam habits
 
-Load this skill when writing exam-oriented notes, tasks, solutions, or labs that emphasize speed under the CKA/CKS environment.
+Load this skill when solving a CKA/CKS task in chat or when writing exam-oriented notes, tasks, solutions, or labs.
+
+## Exam terminal
+
+Show the procedure the exam terminal uses. Name which shell each command runs in.
+
+- The candidate starts in a shell with `kubectl`. Switch context when the question names one.
+- Finding a Pod by listing and filtering is fine: `kubectl get pods -A | grep <name>`.
+- `kubectl exec` runs a command inside an application container. It is the wrong tool for a file the grader checks on a node.
+- Node filesystem work is a second shell: `ssh` to the host the question names, then `sudo -i` when the task needs root. Static Pod manifests live in `/etc/kubernetes/manifests/`. PKI lives in `/etc/kubernetes/pki/`.
+- etcd snapshot, on that control-plane host, using the path from the question:
+
+```bash
+ETCDCTL_API=3 etcdctl snapshot save /opt/etcd-backup.db \
+  --endpoints=https://127.0.0.1:2379 \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key
+```
+
+kind can host everyday `kubectl` drills. For a node-local exam command that the kind image cannot run, say that in one line and still give the exam command. Do not substitute `docker exec`, `crictl`, or `kubectl exec` into the etcd Pod.
+
+## Namespace flag
+
+Put `-n` or `--namespace` at the end of every `kubectl` command you write, in chat and in repo files.
+
+```bash
+kubectl get pods -A | grep nginx
+```
+
+When the line contains `--`, that separator ends the kubectl flags and the rest is the container command. The namespace flag is the last kubectl flag, immediately before `--`.
+
+```bash
+kubectl exec nginx -n app -- printenv
+```
 
 ## Imperative-first
 
@@ -33,6 +67,8 @@ Load this skill when writing exam-oriented notes, tasks, solutions, or labs that
 
 ## Anti-patterns
 
+- Solving a node-local exam task with `docker exec`, `crictl`, or `kubectl exec` into a static Pod.
+- Placing `-n` / `--namespace` before the verb or in the middle of the command.
 - Teaching only hand-written YAML for objects that imperatives cover.
 - Notes that require memorizing every field of common resources.
 - Solutions that skip verification commands.

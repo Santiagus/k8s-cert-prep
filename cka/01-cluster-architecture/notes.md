@@ -44,7 +44,8 @@ kubectl get crd
 
 - [Components](https://kubernetes.io/docs/concepts/overview/components/)
 - [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/)
-- [etcd backup/restore](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/)
+- [etcd backup/restore](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/) ([restore](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster))
+- [etcd disaster recovery](https://etcd.io/docs/latest/op-guide/recovery/) — new member IDs and `--initial-cluster` on restore
 - [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 - [Certificates](https://kubernetes.io/docs/setup/best-practices/certificates/)
 - [Helm](https://helm.sh/docs/)
@@ -56,6 +57,7 @@ kubectl get crd
 
 - Daily practice: [labs/kind-bootstrap/](../../labs/kind-bootstrap/).
 - etcd snapshot on **kubeadm** nodes uses host certs under `/etc/kubernetes/pki/etcd/`. On **kind**, etcd runs in the control-plane container — solutions show both paths where relevant.
+- Restore order (disposable cluster only): stop API servers, restore into a new data dir, retarget the etcd static Pod `hostPath`, restart API servers. This kind image is etcd 3.5.10 with no `etcdutl` binary, so the command present is `etcdctl snapshot restore`. Do not restore on `cka-prep`.
 - HA control plane: understand `kubeadm join --control-plane`; full three-CP lab is optional on VMs.
 
 ## Gaps (fill after tasks)

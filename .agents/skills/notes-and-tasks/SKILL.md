@@ -24,7 +24,7 @@ Load this skill when writing or restructuring study content under any topic fold
 ## solutions/
 
 - Mirror task numbering/names where possible.
-- Include commands and/or manifests that achieve the outcome.
+- Include the exam-terminal commands and/or manifests that achieve the outcome (`kubectl-exam`). For node-local work, show `ssh` to the named host, then the command on that host.
 - Call out common failure modes briefly.
 - Do not paste paid exam answers; write original worked solutions.
 

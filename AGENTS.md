@@ -44,6 +44,23 @@ Do not dump paid exam content, killer.sh scenarios, or other material that viola
 
 Never use machine-specific absolute paths in docs, links, or scripts. Use paths relative to the repository root.
 
+## Exam procedure
+
+Solve CKA and CKS tasks the way the exam terminal does. Load the `kubectl-exam` skill before writing those steps.
+
+The candidate shell has `kubectl`. Work on a node's filesystem (etcd snapshot, static Pod manifests, PKI) only after `ssh` to the host named in the question, then run the command there. The graded file is that path on the node.
+
+kind is only the local cluster. When a kind node cannot run the exam command, say so in one line and still give the exam command. Do not replace it with `docker exec`, `crictl`, or `kubectl exec` into a static Pod.
+
+## kubectl commands
+
+Put the namespace flag at the end of every `kubectl` command (`-n` or `--namespace`). When the line contains `--`, put the flag immediately before it so the container command does not receive it.
+
+```bash
+kubectl get pods -A | grep nginx
+kubectl exec nginx -n app -- printenv
+```
+
 ## Validation and commits
 
 Before proposing a commit: inspect the diff for secrets, absolute paths, and accidental spoilers in `tasks/`. Prefer Conventional Commits with a short scope, e.g. `docs(cka): expand etcd backup notes`, `feat(labs): add networkpolicy drill`. Keep commits atomic and PRs small.
