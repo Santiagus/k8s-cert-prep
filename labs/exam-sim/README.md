@@ -51,12 +51,12 @@ kubectl config current-context   # expect kind-cka-prep
 ./labs/exam-sim/01-troubleshoot-crashloop/setup.sh
 
 # 2. Start a timer (see each README timebox). Fix with kubectl only.
-#    Do not open solutions/ until the timer ends.
+#    Do not open SOLUTION.md until the timer ends.
 
 # 3. Grade yourself
 ./labs/exam-sim/01-troubleshoot-crashloop/verify.sh
 # exit 0 + OVERALL: PASS  → done
-# FAIL lines               → keep fixing or check solutions/ after time
+# FAIL lines               → keep fixing or check SOLUTION.md after time
 ```
 
 `setup.sh` is idempotent (recreates its namespace). `verify.sh` is safe to re-run; it only reads the cluster.
@@ -97,6 +97,6 @@ Each sim directory must include:
 - `README.md` — scenario, timebox, constraints, success criteria (**no spoilers**)
 - `setup.sh` — creates **initial broken / incomplete** state
 - `verify.sh` — exit **0** only when expected final state is met; print `PASS` / `FAIL` per check
-- `solutions/` — worked fix (spoilers)
+- `SOLUTION.md` — worked fix (spoilers)
 
 Shared helpers: [lib/common.sh](lib/common.sh). Prefer original content; never commit kubeconfigs or secrets.

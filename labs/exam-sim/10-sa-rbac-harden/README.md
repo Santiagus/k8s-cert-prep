@@ -33,4 +33,4 @@
 
 ## After the timer
 
-[solutions/](solutions/). Related: `cks/02-cluster-hardening/01-sa-automount.md`, `03-secret-reader-rbac.md`.
+[SOLUTION.md](SOLUTION.md). Related: `cks/02-cluster-hardening/01-sa-automount.md`, `03-secret-reader-rbac.md`.

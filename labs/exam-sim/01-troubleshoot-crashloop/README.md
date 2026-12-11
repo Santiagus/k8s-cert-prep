@@ -14,7 +14,7 @@ Ops reports Pod `web` in namespace `sim-crash` is stuck restarting. Bring it to 
 ## Constraints (exam-like)
 
 - Fix the existing workload; you may edit or replace resources in `sim-crash` only.
-- Use `kubectl` and kubernetes.io docs. Do not open `solutions/` until the timer ends.
+- Use `kubectl` and kubernetes.io docs. Do not open `SOLUTION.md` until the timer ends.
 - Success is the **final cluster state**, not a particular edit style.
 
 ## Starting state
@@ -33,4 +33,4 @@ Expect: Pod `web` Ready; container is not CrashLooping; a request against the Po
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Capture gaps under **Gaps** in `cka/05-troubleshooting/README.md`.
+Compare with [SOLUTION.md](SOLUTION.md). Capture gaps under **Gaps** in `cka/05-troubleshooting/README.md`.

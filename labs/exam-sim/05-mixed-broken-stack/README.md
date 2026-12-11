@@ -39,4 +39,4 @@ A small “checkout” stack was applied incorrectly. Bring the namespace to a w
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Redo weak single-domain sims (01–04) if needed.
+Compare with [SOLUTION.md](SOLUTION.md). Redo weak single-domain sims (01–04) if needed.

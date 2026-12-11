@@ -33,4 +33,4 @@ Expect: PVC `db-data` Bound; Pod `db` Ready; `/data` exists inside the container
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Capture gaps under **Gaps** in `cka/04-storage/README.md`.
+Compare with [SOLUTION.md](SOLUTION.md). Capture gaps under **Gaps** in `cka/04-storage/README.md`.

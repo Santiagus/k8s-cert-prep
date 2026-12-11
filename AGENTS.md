@@ -31,7 +31,7 @@ When adding or editing prep content:
 
 1. Identify the cert (`cka` / `cks`) and the topic folder from [`docs/curriculum.md`](docs/curriculum.md).
 2. Load matching skills (`repository`, `cka` or `cks`, `notes-and-tasks`, and `labs` / `kubectl-exam` when relevant).
-3. Edit only that topic (or one lab / shared resource). Put the exam procedure in the task file. Timed lab prompts under `labs/exam-sim/` stay spoiler-free; their worked fixes stay in that lab’s `solutions/`.
+3. Edit only that topic (or one lab / shared resource). Put the exam procedure in the task file. Timed lab prompts under `labs/exam-sim/` stay spoiler-free; their worked fixes stay in that lab’s `SOLUTION.md`.
 4. Link kubernetes.io (or other official docs) instead of pasting long quoted material.
 
 ## Public-repo security

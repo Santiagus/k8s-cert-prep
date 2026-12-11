@@ -21,6 +21,6 @@ Multi-topic or cluster-level practice. Single-domain drills stay as numbered fil
 ## Conventions
 
 - Each lab has a `README.md` with goal, timebox, domains, and success criteria (no full spoilers).
-- Exam sims also ship `setup.sh`, `verify.sh` (exit 0 = pass), and `solutions/`.
+- Exam sims also ship `setup.sh`, `verify.sh` (exit 0 = pass), and `SOLUTION.md`.
 - Setup scripts/manifests are path-relative to the repo root.
-- Solutions stay under `solution/` or `solutions/` inside the lab directory.
+- An exam-sim worked fix is `SOLUTION.md` in that sim directory. A lab with more than one solution file can keep a `solution/` folder.

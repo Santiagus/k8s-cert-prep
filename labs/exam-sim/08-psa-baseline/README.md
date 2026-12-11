@@ -35,4 +35,4 @@ Namespace `sim-psa` exists but has **no** Pod Security labels. A Deployment `web
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Related: `cks/04-minimize-microservice-vulns/01-psa-baseline.md`.
+Compare with [SOLUTION.md](SOLUTION.md). Related: `cks/04-minimize-microservice-vulns/01-psa-baseline.md`.

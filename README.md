@@ -61,5 +61,5 @@ Load [AGENTS.md](AGENTS.md), then only matching skills under `.agents/skills/`. 
 ## Study hygiene
 
 - Original notes + kubernetes.io links — no paid-course or Killer.sh scenario dumps.
-- Domain task files include the procedure. Timed exam-sim prompts stay closed until the timer ends; those worked fixes stay under `labs/exam-sim/*/solutions/`.
+- Domain task files include the procedure. Timed exam-sim prompts stay closed until the timer ends; those worked fixes stay in `labs/exam-sim/*/SOLUTION.md`.
 - Never commit kubeconfigs, tokens, or `.env` files.

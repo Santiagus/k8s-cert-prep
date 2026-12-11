@@ -22,7 +22,7 @@ Prefer one directory per lab, e.g. `labs/<short-slug>/`:
 
 - `README.md` — goal, timebox, domains touched, success criteria (no full spoilers)
 - optional `setup/` or manifests needed to start
-- optional `solution/` — worked path, kept separate from the prompt
+- `SOLUTION.md` for an exam sim — worked path, kept separate from the prompt. Use a `solution/` folder only when a lab has more than one solution file.
 
 Keep labs self-contained and small. Link domain notes instead of re-teaching everything.
 

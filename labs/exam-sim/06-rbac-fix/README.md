@@ -33,4 +33,4 @@ Expect: `kubectl auth can-i` as `system:serviceaccount:sim-rbac:auditor` → get
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Related tasks: `cka/01-cluster-architecture/01-rbac-serviceaccount.md`, `cks/02-cluster-hardening/02-minimal-rbac.md`.
+Compare with [SOLUTION.md](SOLUTION.md). Related tasks: `cka/01-cluster-architecture/01-rbac-serviceaccount.md`, `cks/02-cluster-hardening/02-minimal-rbac.md`.

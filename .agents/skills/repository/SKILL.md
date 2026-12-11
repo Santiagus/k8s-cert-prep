@@ -16,7 +16,7 @@ description: Repo tree layout (cka/cks/shared/labs/resources/docs), when to add 
 | `resources/` | Cheat sheets, checklists, bookmarks (no secrets) |
 | `docs/` | Curriculum map and source links only |
 
-Each CKA/CKS topic folder: `README.md` (task index, then a NOTES section) and numbered task files. The task file holds the procedure. See `docs/curriculum.md` for the domain ↔ folder map. Timed labs may still keep a `solutions/` next to the prompt.
+Each CKA/CKS topic folder: `README.md` (task index, then a NOTES section) and numbered task files. The task file holds the procedure. See `docs/curriculum.md` for the domain ↔ folder map. Timed exam sims keep `SOLUTION.md` next to the prompt.
 
 ## When to add folders
 

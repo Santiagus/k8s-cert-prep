@@ -33,7 +33,7 @@ Sections, in order:
 
 Call out a common failure in the procedure when it changes what you type. Do not paste paid exam answers.
 
-Timed exam sims under `labs/exam-sim/` stay different: the lab README is the prompt, and the worked fix stays in that lab’s `solutions/` until the timer ends.
+Timed exam sims under `labs/exam-sim/` stay different: the lab README is the prompt, and the worked fix stays in that lab’s `SOLUTION.md` until the timer ends.
 
 ## Shared habits
 

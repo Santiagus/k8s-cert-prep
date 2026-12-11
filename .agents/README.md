@@ -49,4 +49,4 @@ Keep the skill set small (≤7). Add a skill only when a recurring convention do
 
 **Skills** live in `.agents/skills/<name>/SKILL.md` with YAML frontmatter (`name`, `description`). The description states when the skill applies. The body covers standards, preferred tools/commands, anti-patterns, and verification — narrowly scoped, never a project history or dump of all notes.
 
-**Study content** follows the per-topic layout in [`docs/curriculum.md`](../docs/curriculum.md): a domain `README.md` (task index, then NOTES) and numbered task files (objective, procedure, and verify in the task file). Prefer short original notes plus kubernetes.io links over long pasted docs. Timed exam sims keep a separate `solutions/` until the timer ends.
+**Study content** follows the per-topic layout in [`docs/curriculum.md`](../docs/curriculum.md): a domain `README.md` (task index, then NOTES) and numbered task files (objective, procedure, and verify in the task file). Prefer short original notes plus kubernetes.io links over long pasted docs. Timed exam sims keep `SOLUTION.md` next to the prompt until the timer ends.

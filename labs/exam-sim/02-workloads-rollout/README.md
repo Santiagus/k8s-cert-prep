@@ -15,7 +15,7 @@ Deployment `shop` should run **3** replicas of `nginx:1.25` with ConfigMap `shop
 
 - Work only in `sim-wl`.
 - Imperative or YAML is fine; final state must match success criteria.
-- Do not open `solutions/` until time is up.
+- Do not open `SOLUTION.md` until time is up.
 
 ## Starting state
 
@@ -33,4 +33,4 @@ Expect: Deployment `shop` has 3 Ready replicas; image `nginx:1.25`; env `SHOP_MO
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Capture gaps under **Gaps** in `cka/02-workloads-scheduling/README.md`.
+Compare with [SOLUTION.md](SOLUTION.md). Capture gaps under **Gaps** in `cka/02-workloads-scheduling/README.md`.
