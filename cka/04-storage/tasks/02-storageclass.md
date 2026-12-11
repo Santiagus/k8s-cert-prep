@@ -4,6 +4,10 @@
 
 Create a non-default StorageClass and bind a PVC to it.
 
+## Time
+
+8 min.
+
 ## Starting state
 
 - Cluster with local-path provisioner (kind-bootstrap) **or** another provisioner you document.
@@ -15,6 +19,18 @@ Create a non-default StorageClass and bind a PVC to it.
 3. PVC `retain-pvc` in `stor-lab` requesting 500Mi RWO with `storageClassName: cka-local`.
 4. Pod that mounts `retain-pvc` so binding can complete (WaitForFirstConsumer).
 5. PVC becomes Bound.
+
+## Procedure
+
+Copy the lab's dynamic StorageClass and edit it. Do not memorize the provisioner string. On this cluster it is `local-path`. On the exam, read it with `kubectl get sc`.
+
+```bash
+kubectl get sc local-path -o yaml > cka-local.yaml
+```
+
+Set `name: cka-local`, `reclaimPolicy: Retain`, `volumeBindingMode: WaitForFirstConsumer`. Delete the default-class annotation and the resourceVersion fields. `kubectl explain storageclass`.
+
+PVC `retain-pvc` in `stor-lab`: 500Mi, RWO, `storageClassName: cka-local` (same PVC template as task 01). A Pod must mount it or it stays Pending. That wait is the same on the exam.
 
 ## Verify
 

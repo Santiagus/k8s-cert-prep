@@ -23,3 +23,5 @@ Certified Kubernetes Security Specialist prep. Domain weights from the [CNCF CKS
 - [06 Monitoring, Logging & Runtime](06-monitoring-logging-runtime/notes.md) — audit logs, Falco, immutability, threat detection
 
 Each topic has expanded `notes.md` (skill checklists + doc links), spoiler-free `tasks/`, and matching `solutions/`. Aim for several tasks per domain; multi-domain timed drills live under [labs/exam-sim/](../labs/exam-sim/) (CKS-oriented: 07–10). Tool map: [resources/cks-tools.md](../resources/cks-tools.md).
+
+The **Time** line on each task is an exam-pace target once the procedure is familiar. The sitting is 2 hours for about 15–20 items. Stop at the number. A few tasks say when the exam step (control-plane file plus apiserver flag) runs longer than the local sketch.

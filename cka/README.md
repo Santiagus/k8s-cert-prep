@@ -21,3 +21,5 @@ Certified Kubernetes Administrator prep. Domain weights from the [CNCF CKA page]
 - [05 Troubleshooting](05-troubleshooting/notes.md) — cluster, node, and application failure diagnosis
 
 Each topic has `notes.md`, `tasks/`, and `solutions/`. Follow them in order from [docs/study-guide.md](../docs/study-guide.md): notes, then tasks, then solutions, then the matching exam sim.
+
+The **Time** line on each task is an exam-pace target once the procedure is familiar. A first attempt runs longer. The sitting is 2 hours for about 15–20 items, so a single item should usually land under 10 minutes. Stop at the number. Kind-only setup (Ingress controller, Gateway CRDs, Helm install, copying `etcdctl`) is called out on the task and is not part of that number.

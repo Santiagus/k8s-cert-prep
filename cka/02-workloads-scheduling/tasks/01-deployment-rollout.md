@@ -4,6 +4,10 @@
 
 Perform a rolling update and roll back to the previous revision.
 
+## Time
+
+5 min.
+
 ## Starting state
 
 - Working cluster.
@@ -15,6 +19,20 @@ Perform a rolling update and roll back to the previous revision.
 3. Update the container image to `nginx:1.26` and wait until the rollout finishes.
 4. Confirm rollout history shows at least 2 revisions.
 5. Roll back to the previous revision so running Pods use `nginx:1.25` again.
+
+## Procedure
+
+Candidate shell. Same on the exam. `kubectl set image -h` and `kubectl rollout -h`.
+
+```bash
+kubectl create ns work-lab
+kubectl create deployment web --image=nginx:1.25 --replicas=3 -n work-lab
+kubectl set image deployment/web nginx=nginx:1.26 -n work-lab
+kubectl rollout status deployment/web -n work-lab
+kubectl rollout undo deployment/web -n work-lab
+```
+
+`kubectl create deployment web` names the container `nginx`. If a question uses another name, read it with `kubectl get deploy web -o jsonpath='{.spec.template.spec.containers[0].name}' -n work-lab` before `set image`.
 
 ## Verify
 

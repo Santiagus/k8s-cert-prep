@@ -76,6 +76,8 @@ kubectl config current-context   # expect kind-cka-prep
 | 09 | [09-securitycontext-harden/](09-securitycontext-harden/) | CKS | System Hardening / Runtime | 25 min |
 | 10 | [10-sa-rbac-harden/](10-sa-rbac-harden/) | CKS | Cluster Hardening / Microservice Vulns | 25 min |
 
+Timeboxes are the same kind of reference as the **Time** line on each topic task: exam pace, stop when the clock ends. Sims are longer because each one is several items. CKA and CKS are 2 hours.
+
 ## When to use sims vs topic tasks
 
 | Stage | Use |
