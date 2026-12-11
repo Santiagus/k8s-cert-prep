@@ -20,7 +20,7 @@ Install a chart with Helm into a dedicated namespace and verify release status.
 3. Install a lightweight chart (e.g. `bitnami/nginx` or similar) as release name `web` into `helm-lab`.
 4. Confirm release is `deployed` and at least one Pod is Ready.
 
-If Bitnami repos change URLs, use any small OSS chart; record the repo URL you used in your notes.
+If Bitnami repos change URLs, use any small OSS chart; record the repo URL under **Gaps** in this folder’s `README.md`.
 
 ## Procedure
 

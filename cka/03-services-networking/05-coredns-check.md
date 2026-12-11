@@ -17,7 +17,7 @@ Confirm CoreDNS is healthy and that cluster DNS resolution works.
 1. Show CoreDNS Pods in `kube-system` are Ready.
 2. Show the CoreDNS ConfigMap exists and contains a valid Corefile (do not break it).
 3. From a test Pod in `default`, `nslookup kubernetes.default.svc.cluster.local` succeeds.
-4. List one symptom you would check if DNS failed (e.g. kube-dns Service ClusterIP, CoreDNS logs) — add to your notes Gaps section.
+4. List one symptom you would check if DNS failed (e.g. kube-dns Service ClusterIP, CoreDNS logs) — add it under **Gaps** in this folder’s `README.md`.
 
 ## Procedure
 

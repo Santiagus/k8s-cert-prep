@@ -23,7 +23,7 @@ Deploy a small app using `kubectl apply -k` with a name prefix.
 4. Apply with `kubectl apply -k <dir>`.
 5. Resources appear as `demo-web` Deployment and Service in `kust-lab`.
 
-Requirements name the pieces to practice (base, overlay, fields). An exam question names a directory, the Deployment and Service, the namespace, and the prefix, then grades the final names `demo-web` in `kust-lab`. It uses "name prefix" when that is the instruction. It uses "base" or "overlay" only when it gives you those directories. Stems written that way belong in [labs/exam-sim](../../../labs/exam-sim/).
+Requirements name the pieces to practice (base, overlay, fields). An exam question names a directory, the Deployment and Service, the namespace, and the prefix, then grades the final names `demo-web` in `kust-lab`. It uses "name prefix" when that is the instruction. It uses "base" or "overlay" only when it gives you those directories. Stems written that way belong in [labs/exam-sim](../../labs/exam-sim/).
 
 ## Procedure
 

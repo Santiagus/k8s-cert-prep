@@ -10,7 +10,7 @@ Claim storage via the default StorageClass and mount it in a Pod.
 
 ## Starting state
 
-- kind cluster from [labs/kind-bootstrap/](../../../labs/kind-bootstrap/) with default StorageClass.
+- kind cluster from [labs/kind-bootstrap/](../../labs/kind-bootstrap/) with default StorageClass.
 
 ## Requirements
 
