@@ -51,7 +51,7 @@ kubectl exec nginx -n app -- printenv
 
 - Generate then edit: `kubectl … --dry-run=client -o yaml > file.yaml`.
 - Apply from file after a quick review: `kubectl apply -f file.yaml`.
-- Keep example manifests in `solutions/` minimal — fields you would actually type under time pressure.
+- Keep example manifests in the task **Procedure** minimal — fields you would actually type under time pressure.
 
 ## Timeboxing
 

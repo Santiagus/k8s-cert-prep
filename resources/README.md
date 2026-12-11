@@ -15,4 +15,4 @@ Lab bootstrap scripts live under [labs/kind-bootstrap/](../labs/kind-bootstrap/)
 
 The ordered study path (which of these to open, and when) is [docs/study-guide.md](../docs/study-guide.md).
 
-External courses (Udemy CKA with practice tests, YouTube lecture) are listed in [docs/sources.md](../docs/sources.md). Watch a section, then practice from the matching `notes.md` and `tasks/`.
+External courses (Udemy CKA with practice tests, YouTube lecture) are listed in [docs/sources.md](../docs/sources.md). Watch a section, then practice from the matching domain `README.md` and its numbered task files.

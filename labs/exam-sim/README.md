@@ -82,7 +82,7 @@ Timeboxes are the same kind of reference as the **Time** line on each topic task
 
 | Stage | Use |
 |-------|-----|
-| Learning a domain | `cka/*/tasks/` or `cks/*/tasks/` (one skill at a time) |
+| Learning a domain | numbered files in `cka/<domain>/` or `cks/<domain>/` (one skill at a time) |
 | After domain notes + tasks | Matching exam-sim (01–04, 06–07) under time |
 | CKS security drills | Sims 06–10 (RBAC, NetworkPolicy, PSA, SecurityContext, SA harden) |
 | December weeks 6–8 | Heavy troubleshooting (01) + mixed (05) + weak-topic redo |

@@ -1,6 +1,6 @@
 # Lab: CKA mixed drill
 
-Timed multi-domain practice after you have worked domain `tasks/` individually.
+Timed multi-domain practice after you have worked the domain task files individually.
 
 | | |
 |--|--|
@@ -40,4 +40,4 @@ kubectl exec deploy/shop -n drill -- ls /data
 
 ## After the timer
 
-Compare approach with [solution/](solution/). Capture misses in domain `notes.md`.
+Compare approach with [solution/](solution/). Capture misses under **Gaps** in the domain `README.md`.

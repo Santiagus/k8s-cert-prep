@@ -1,6 +1,6 @@
 ---
 name: cka
-description: CKA domain folder map and how to add notes, tasks, and solutions for Certified Kubernetes Administrator prep.
+description: CKA domain folder map and how to add notes and tasks for Certified Kubernetes Administrator prep. The task file includes the procedure.
 ---
 
 # CKA
@@ -22,11 +22,10 @@ Weights and folders: [`docs/curriculum.md`](../../../docs/curriculum.md). Index:
 ## Adding content
 
 1. Pick **one** topic folder from the map above.
-2. Expand `notes.md` with short original notes + kubernetes.io links (see `notes-and-tasks` skill).
-3. Add practice prompts under `tasks/` without spoilers.
-4. Put worked answers and manifests under `solutions/`.
-5. Prefer studying CKA domains before CKS (CKA is a CKS sit prerequisite).
-6. Solve and explain tasks with the exam terminal procedure in the `kubectl-exam` skill.
+2. Expand the `## NOTES` section of that folder’s `README.md` with short original notes and kubernetes.io links (see `notes-and-tasks`). Link each skill-checklist item to the task that practices it.
+3. Add a numbered task file in that folder. The procedure and verify commands live in that same file (`notes-and-tasks`). List it in the folder `README.md`.
+4. Prefer studying CKA domains before CKS (CKA is a CKS sit prerequisite).
+5. Write the procedure with the exam terminal steps in the `kubectl-exam` skill.
 
 ## Anti-patterns
 
@@ -39,4 +38,4 @@ Weights and folders: [`docs/curriculum.md`](../../../docs/curriculum.md). Index:
 
 - Files land under the correct numbered folder.
 - Curriculum weight cited matches `docs/curriculum.md` (re-check CNCF if updating weights).
-- Tasks remain solvable without opening `solutions/`.
+- The task file is enough to perform and check the drill. No `tasks/` or `solutions/` folder under the topic.

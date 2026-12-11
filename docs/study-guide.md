@@ -1,8 +1,8 @@
 # Study guide
 
-This is the document to follow. Other folders are references it points at: concept notes, practice tasks, worked solutions, the local cluster, and timed drills.
+This is the document to follow. Other folders are references it points at: concept notes, practice tasks, the local cluster, and timed drills.
 
-**Order inside every domain:** course section (optional) → `notes.md` → `tasks/` → `solutions/` → jot gaps back into `notes.md` → matching exam sim.
+**Order inside every domain:** course section (optional) → the domain `README.md` (NOTES, then the numbered tasks) → jot gaps back into that README → matching exam sim.
 
 Do not start by browsing `resources/`, `labs/`, and `docs/` in parallel. Use the index at the bottom when you need a specific reference.
 
@@ -15,9 +15,7 @@ Do not start by browsing `resources/`, `labs/`, and `docs/` in parallel. Use the
 | [sources.md](sources.md) | Looking up an official doc or an external course |
 | [resources/apartment-model.md](../resources/apartment-model.md) | Remembering cluster, node, Pod, Service — and which exam failures sit where |
 | [resources/local-clusters.md](../resources/local-clusters.md) | Creating or tearing down the practice cluster |
-| `cka/<domain>/notes.md` | Learning the concepts for one domain |
-| `cka/<domain>/tasks/` | Doing the exercises (no answers in these files) |
-| `cka/<domain>/solutions/` | Checking your work after you have tried |
+| `cka/<domain>/README.md` | NOTES for the concepts, then the task index. Each numbered file is the guide: objective, procedure, verify |
 | [labs/exam-sim/](../labs/exam-sim/) | Timed broken-cluster drill after the tasks |
 | [resources/](../resources/) | kubectl speed, YAML habits, exam-day logistics |
 
@@ -50,24 +48,24 @@ Official docs stay the source of truth when a video and kubernetes.io disagree. 
 Copy this checklist for each row in the CKA order below.
 
 - [ ] Watch the matching course section (optional).
-- [ ] Read that domain’s `notes.md`. Tick the skill checklist. Follow the kubernetes.io links for anything that is still fuzzy.
-- [ ] Open `tasks/README.md`. Do the task files in number order. Leave `solutions/` closed.
-- [ ] Compare with `solutions/`. Fix the cluster until the task outcome is true.
-- [ ] Write what you missed under **Gaps** in `notes.md`.
+- [ ] Read that domain’s `README.md` NOTES section. Tick the skill checklist. Follow the kubernetes.io links for anything that is still fuzzy.
+- [ ] Open the domain `README.md`. Do the numbered files in order. Follow **Procedure**, then **Verify**.
+- [ ] Fix the cluster until the task outcome is true.
+- [ ] Write what you missed under **Gaps** in that domain’s `README.md`.
 - [ ] Run the matching exam sim: `setup.sh`, fix under the timebox, `verify.sh`. How sims work: [labs/exam-sim/README.md](../labs/exam-sim/README.md).
 
 ## CKA order
 
 Weights are in [curriculum.md](curriculum.md). Suggested calendar (about eight weeks) is in the [repo README](../README.md). The sequence below is the content order; Troubleshooting is last because it reuses the earlier domains, and it is the heaviest weight (30%).
 
-| Step | Domain | Notes | Tasks | After the tasks |
-|------|--------|-------|-------|-----------------|
-| 1 | Cluster architecture (25%) | [notes](../cka/01-cluster-architecture/notes.md) | [tasks](../cka/01-cluster-architecture/tasks/README.md) | [exam-sim 06 RBAC](../labs/exam-sim/06-rbac-fix/) |
-| 2 | Workloads & scheduling (15%) | [notes](../cka/02-workloads-scheduling/notes.md) | [tasks](../cka/02-workloads-scheduling/tasks/README.md) | [exam-sim 02 rollout](../labs/exam-sim/02-workloads-rollout/) |
-| 3 | Services & networking (20%) | [notes](../cka/03-services-networking/notes.md) | [tasks](../cka/03-services-networking/tasks/README.md) | [exam-sim 03 networking](../labs/exam-sim/03-networking-endpoints/), [07 NetworkPolicy](../labs/exam-sim/07-networkpolicy/) |
-| 4 | Storage (10%) | [notes](../cka/04-storage/notes.md) | [tasks](../cka/04-storage/tasks/README.md) | [exam-sim 04 PVC](../labs/exam-sim/04-storage-pvc/) |
-| 5 | Troubleshooting (30%) | [notes](../cka/05-troubleshooting/notes.md) | [tasks](../cka/05-troubleshooting/tasks/README.md) | [exam-sim 01 crashloop](../labs/exam-sim/01-troubleshoot-crashloop/) |
-| 6 | Mixed, timed | — | — | [exam-sim 05](../labs/exam-sim/05-mixed-broken-stack/), [cka-mixed-drill](../labs/cka-mixed-drill/) |
+| Step | Domain | README | After the tasks |
+|------|--------|--------|-----------------|
+| 1 | Cluster architecture (25%) | [01](../cka/01-cluster-architecture/README.md) | [exam-sim 06 RBAC](../labs/exam-sim/06-rbac-fix/) |
+| 2 | Workloads & scheduling (15%) | [02](../cka/02-workloads-scheduling/README.md) | [exam-sim 02 rollout](../labs/exam-sim/02-workloads-rollout/) |
+| 3 | Services & networking (20%) | [03](../cka/03-services-networking/README.md) | [exam-sim 03 networking](../labs/exam-sim/03-networking-endpoints/), [07 NetworkPolicy](../labs/exam-sim/07-networkpolicy/) |
+| 4 | Storage (10%) | [04](../cka/04-storage/README.md) | [exam-sim 04 PVC](../labs/exam-sim/04-storage-pvc/) |
+| 5 | Troubleshooting (30%) | [05](../cka/05-troubleshooting/README.md) | [exam-sim 01 crashloop](../labs/exam-sim/01-troubleshoot-crashloop/) |
+| 6 | Mixed, timed | — | [exam-sim 05](../labs/exam-sim/05-mixed-broken-stack/), [cka-mixed-drill](../labs/cka-mixed-drill/) |
 
 Exam-day habits (timeboxing, allowed docs): [resources/exam-tips.md](../resources/exam-tips.md).
 
@@ -75,10 +73,9 @@ Exam-day habits (timeboxing, allowed docs): [resources/exam-tips.md](../resource
 
 Your read of storage is the loop for every domain:
 
-1. [cka/04-storage/notes.md](../cka/04-storage/notes.md) — PV/PVC, access modes, reclaim, StorageClass. kind needs the local-path provisioner from the bootstrap script; that is called out in the notes and in [local-clusters.md](../resources/local-clusters.md).
-2. [cka/04-storage/tasks/README.md](../cka/04-storage/tasks/README.md) — do `01` through `04` on the cluster.
-3. [cka/04-storage/solutions/](../cka/04-storage/solutions/) — only after each attempt.
-4. [labs/exam-sim/04-storage-pvc/](../labs/exam-sim/04-storage-pvc/) — timed pass with `verify.sh`.
+1. [cka/04-storage/README.md](../cka/04-storage/README.md) — PV/PVC, access modes, reclaim, StorageClass, in the NOTES section. kind needs the local-path provisioner from the bootstrap script; that is called out there and in [local-clusters.md](../resources/local-clusters.md).
+2. [cka/04-storage/README.md](../cka/04-storage/README.md) — do `01` through `04` on the cluster, following each file’s procedure.
+3. [labs/exam-sim/04-storage-pvc/](../labs/exam-sim/04-storage-pvc/) — timed pass with `verify.sh`.
 
 ## After CKA
 

@@ -1,17 +1,17 @@
 ---
 name: labs
-description: When content belongs in labs/ vs a single-topic tasks/ folder; structure for timed multi-domain practice.
+description: When content belongs in labs/ vs a numbered task file in a domain folder; structure for timed multi-domain practice.
 ---
 
 # Labs
 
 Load this skill when creating or editing under `labs/`, or when deciding whether a drill is a topic task vs a lab.
 
-## labs/ vs topic tasks/
+## labs/ vs domain task files
 
 | Put it in… | When |
 |------------|------|
-| `cka/…/tasks/` or `cks/…/tasks/` | Single domain, focused prompt, short |
+| `cka/<domain>/NN-name.md` or `cks/<domain>/NN-name.md` | Single domain, focused prompt, short |
 | `labs/` | Spans **two or more** domains, timed exam-style, or needs a mini cluster scenario with success criteria |
 
 Do not park single-topic practice under `labs/` just because it is hard.
@@ -36,4 +36,4 @@ Keep labs self-contained and small. Link domain notes instead of re-teaching eve
 
 - Lab README states domains + timebox + success criteria.
 - Solution material is clearly separated from the prompt.
-- Related single-domain skills stay in topic `tasks/`.
+- Related single-domain drills stay as numbered files in the domain folder.

@@ -36,4 +36,4 @@ Deployment `api` runs but is insecure: privileged-capable container, writable ro
 
 ## After the timer
 
-[solutions/](solutions/). Related: `cks/03-system-hardening/tasks/*`, `cks/06-monitoring-logging-runtime/tasks/02-readonly-rootfs.md`.
+[solutions/](solutions/). Related: `cks/03-system-hardening/`, `cks/06-monitoring-logging-runtime/02-readonly-rootfs.md`.

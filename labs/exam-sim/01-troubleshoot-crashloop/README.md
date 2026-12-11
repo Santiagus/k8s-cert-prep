@@ -33,4 +33,4 @@ Expect: Pod `web` Ready; container is not CrashLooping; a request against the Po
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Capture gaps in `cka/05-troubleshooting/notes.md`.
+Compare with [solutions/](solutions/). Capture gaps under **Gaps** in `cka/05-troubleshooting/README.md`.

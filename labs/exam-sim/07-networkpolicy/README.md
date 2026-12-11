@@ -38,4 +38,4 @@ Workloads are healthy; **no** NetworkPolicies exist yet (incomplete secure state
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Related: `cks/01-cluster-setup/tasks/01-default-deny-netpol.md`, `cka/03-services-networking/tasks/04-networkpolicy.md`.
+Compare with [solutions/](solutions/). Related: `cks/01-cluster-setup/01-default-deny-netpol.md`, `cka/03-services-networking/04-networkpolicy.md`.

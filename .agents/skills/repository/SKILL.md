@@ -16,7 +16,7 @@ description: Repo tree layout (cka/cks/shared/labs/resources/docs), when to add 
 | `resources/` | Cheat sheets, checklists, bookmarks (no secrets) |
 | `docs/` | Curriculum map and source links only |
 
-Each CKA/CKS topic folder: `notes.md`, `tasks/`, `solutions/`. See `docs/curriculum.md` for the domain ↔ folder map.
+Each CKA/CKS topic folder: `README.md` (task index, then a NOTES section) and numbered task files. The task file holds the procedure. See `docs/curriculum.md` for the domain ↔ folder map. Timed labs may still keep a `solutions/` next to the prompt.
 
 ## When to add folders
 
@@ -36,4 +36,4 @@ Each CKA/CKS topic folder: `notes.md`, `tasks/`, `solutions/`. See `docs/curricu
 
 - Diff stays inside the intended folder(s).
 - No secrets or absolute machine paths.
-- New topic folders include `notes.md` plus `tasks/` and `solutions/` READMEs (or real files) so nothing is empty.
+- New topic folders include a `README.md` (task index and NOTES) and at least one numbered task file so nothing is empty. No `notes.md`.

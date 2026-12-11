@@ -27,6 +27,5 @@ Domain weights below match the current CNCF / Linux Foundation exam pages and th
 
 Each topic folder contains:
 
-- `notes.md` — concepts, commands, and gotchas
-- `tasks/` — practice prompts (no spoilers)
-- `solutions/` — worked answers and manifests
+- `README.md` — index of the tasks, then a NOTES section (concepts, checklist, doc links, gaps)
+- `NN-name.md` — one file per task: objective, procedure, and verify

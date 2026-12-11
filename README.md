@@ -1,19 +1,19 @@
 # k8s-cert-prep
 
-Personal study repo for the **Certified Kubernetes Administrator (CKA)** and **Certified Kubernetes Security Specialist (CKS)** exams. Domain folders hold original notes, performance-based tasks, and worked solutions aligned to the [CNCF curricula](https://github.com/cncf/curriculum).
+Personal study repo for the **Certified Kubernetes Administrator (CKA)** and **Certified Kubernetes Security Specialist (CKS)** exams. Domain folders hold original notes and performance-based tasks aligned to the [CNCF curricula](https://github.com/cncf/curriculum). Each task file is the guide: objective, procedure, and verify.
 
 **Target path:** sit **CKA by December**, then build toward **CKS within a year**.
 
 ## Navigation
 
-Start at **[docs/study-guide.md](docs/study-guide.md)**. It is the ordered path (setup → notes → tasks → solutions → exam sim). The table below is the map of references that guide points at.
+Start at **[docs/study-guide.md](docs/study-guide.md)**. It is the ordered path (setup → notes → tasks → exam sim). The table below is the map of references that guide points at.
 
 | Path | Purpose |
 |------|---------|
 | [docs/study-guide.md](docs/study-guide.md) | **Follow this** — what to do next, and which file is the reference |
 | [docs/curriculum.md](docs/curriculum.md) | Official domains mapped to folders |
 | [docs/sources.md](docs/sources.md) | Official docs, courses, free/OSS tools, paid optional disclosure |
-| [cka/](cka/) | CKA domains — notes, tasks, solutions |
+| [cka/](cka/) | CKA domains — notes and tasks |
 | [cks/](cks/) | CKS domains — notes + starter tasks |
 | [shared/](shared/) | Cross-exam reference material |
 | [labs/](labs/) | kind bootstrap + [exam-sim](labs/exam-sim/) + mixed drills |
@@ -46,7 +46,7 @@ Assumes ~5 focused sessions/week after work. Adjust to your calendar; **Troubles
 | 7 | Mixed timed sims + build-from-scratch lab + weak-topic redo | [exam-sim 05](labs/exam-sim/05-mixed-broken-stack/), [cka-mixed-drill](labs/cka-mixed-drill/) |
 | 8 | Mock under time (optional Killer.sh via voucher); light review | [labs/exam-sim/](labs/exam-sim/), [resources/exam-tips.md](resources/exam-tips.md) |
 
-**How to practice each domain:** the procedure (including the storage example) is in [docs/study-guide.md](docs/study-guide.md): `notes.md` → `tasks/` without spoilers → `solutions/` → gaps back into notes → matching [exam-sim](labs/exam-sim/) (`setup.sh` → fix → `verify.sh`).
+**How to practice each domain:** the procedure (including the storage example) is in [docs/study-guide.md](docs/study-guide.md): domain `README.md` (NOTES, then the numbered tasks) → gaps back into that README → matching [exam-sim](labs/exam-sim/) (`setup.sh` → fix → `verify.sh`).
 
 ## After CKA → CKS
 
@@ -61,5 +61,5 @@ Load [AGENTS.md](AGENTS.md), then only matching skills under `.agents/skills/`. 
 ## Study hygiene
 
 - Original notes + kubernetes.io links — no paid-course or Killer.sh scenario dumps.
-- Tasks stay spoiler-free; solutions stay under `solutions/`.
+- Domain task files include the procedure. Timed exam-sim prompts stay closed until the timer ends; those worked fixes stay under `labs/exam-sim/*/solutions/`.
 - Never commit kubeconfigs, tokens, or `.env` files.

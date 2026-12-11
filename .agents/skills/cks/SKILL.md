@@ -1,6 +1,6 @@
 ---
 name: cks
-description: CKS domain folder map and how to add notes, tasks, and solutions for Certified Kubernetes Security Specialist prep.
+description: CKS domain folder map and how to add notes and tasks for Certified Kubernetes Security Specialist prep. The task file includes the procedure.
 ---
 
 # CKS
@@ -23,10 +23,9 @@ Weights and folders: [`docs/curriculum.md`](../../../docs/curriculum.md). Index:
 ## Adding content
 
 1. Pick **one** topic folder from the map above.
-2. Expand `notes.md` with short original notes + official docs (Kubernetes, Falco, Trivy, OPA/Gatekeeper, CIS as relevant — see `docs/sources.md`).
-3. Add practice prompts under `tasks/` without spoilers.
-4. Put worked answers and manifests under `solutions/`.
-5. Assume CKA foundations; link to `shared/` or a CKA topic instead of duplicating basic kubectl notes.
+2. Expand the `## NOTES` section of that folder’s `README.md` with short original notes and official docs (Kubernetes, Falco, Trivy, OPA/Gatekeeper, CIS as relevant — see `docs/sources.md`). Link each skill-checklist item to the task that practices it.
+3. Add a numbered task file in that folder. The procedure and verify commands live in that same file (`notes-and-tasks`). List it in the folder `README.md`.
+4. Assume CKA foundations; link to `shared/` or a CKA topic instead of duplicating basic kubectl notes.
 
 ## Anti-patterns
 
@@ -39,3 +38,4 @@ Weights and folders: [`docs/curriculum.md`](../../../docs/curriculum.md). Index:
 - Files land under the correct numbered folder.
 - Curriculum weight cited matches `docs/curriculum.md`.
 - Security tooling examples stay illustrative and free of real cluster secrets.
+- The task file is enough to perform and check the drill. No `tasks/` or `solutions/` folder under the topic.

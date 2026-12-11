@@ -5,7 +5,7 @@ This file is loaded into every agent session — keep it short. Put topic detail
 
 ## Project
 
-Personal **CKA + CKS** certification prep: original notes, practice tasks, solutions, multi-topic labs, and curated links — not a product monorepo.
+Personal **CKA + CKS** certification prep: original notes, practice tasks (procedure in the same file), multi-topic labs, and curated links — not a product monorepo.
 
 Layout overview and authoring rules for humans: [`.agents/README.md`](.agents/README.md).
 
@@ -17,7 +17,7 @@ Load, in order:
 2. discover skills with `grep -H '^description:' .agents/skills/*/SKILL.md` and load **only** skills whose description matches the task;
 3. read **only** the cert domain folder(s) / files needed for the task (e.g. one `cka/0N-*/` topic, or one lab under `labs/`).
 
-Do **not** read all of `cka/`, `cks/`, `docs/`, or every `notes.md`. Prefer `ls` / targeted reads over tree-wide dumps. Consult [`docs/curriculum.md`](docs/curriculum.md) only when mapping domains or weights; consult [`docs/sources.md`](docs/sources.md) only when adding or checking links.
+Do **not** read all of `cka/`, `cks/`, `docs/`, or every domain README. Prefer `ls` / targeted reads over tree-wide dumps. Consult [`docs/curriculum.md`](docs/curriculum.md) only when mapping domains or weights; consult [`docs/sources.md`](docs/sources.md) only when adding or checking links.
 
 ## Scope discipline
 
@@ -31,7 +31,7 @@ When adding or editing prep content:
 
 1. Identify the cert (`cka` / `cks`) and the topic folder from [`docs/curriculum.md`](docs/curriculum.md).
 2. Load matching skills (`repository`, `cka` or `cks`, `notes-and-tasks`, and `labs` / `kubectl-exam` when relevant).
-3. Edit only that topic (or one lab / shared resource). Keep tasks spoiler-free; solutions stay under `solutions/`.
+3. Edit only that topic (or one lab / shared resource). Put the exam procedure in the task file. Timed lab prompts under `labs/exam-sim/` stay spoiler-free; their worked fixes stay in that lab’s `solutions/`.
 4. Link kubernetes.io (or other official docs) instead of pasting long quoted material.
 
 ## Public-repo security
@@ -64,4 +64,4 @@ kubectl exec nginx -n app -- printenv
 
 ## Validation and commits
 
-Before proposing a commit: inspect the diff for secrets, absolute paths, and accidental spoilers in `tasks/`. Prefer Conventional Commits with a short scope, e.g. `docs(cka): expand etcd backup notes`, `feat(labs): add networkpolicy drill`. Keep commits atomic and PRs small.
+Before proposing a commit: inspect the diff for secrets, absolute paths, and spoilers in timed lab READMEs. Prefer Conventional Commits with a short scope, e.g. `docs(cka): expand etcd backup notes`, `feat(labs): add networkpolicy drill`. Keep commits atomic and PRs small.

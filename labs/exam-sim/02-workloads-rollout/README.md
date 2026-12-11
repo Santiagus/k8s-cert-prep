@@ -33,4 +33,4 @@ Expect: Deployment `shop` has 3 Ready replicas; image `nginx:1.25`; env `SHOP_MO
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Capture gaps in `cka/02-workloads-scheduling/notes.md`.
+Compare with [solutions/](solutions/). Capture gaps under **Gaps** in `cka/02-workloads-scheduling/README.md`.

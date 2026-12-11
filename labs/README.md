@@ -1,6 +1,6 @@
 # labs
 
-Multi-topic or cluster-level practice. Single-domain drills stay under `cka/*/tasks/` or `cks/*/tasks/`.
+Multi-topic or cluster-level practice. Single-domain drills stay as numbered files in `cka/<domain>/` or `cks/<domain>/`.
 
 | Lab | Purpose |
 |-----|---------|
@@ -13,7 +13,7 @@ Multi-topic or cluster-level practice. Single-domain drills stay under `cka/*/ta
 | Need | Go here |
 |------|---------|
 | Cluster up / tear down | [kind-bootstrap/](kind-bootstrap/) |
-| Learn one skill | `cka/*/tasks/` or `cks/*/tasks/` |
+| Learn one skill | numbered files in `cka/<domain>/` or `cks/<domain>/` |
 | Exam-like repair under a timer | [exam-sim/](exam-sim/) (`setup.sh` → fix → `verify.sh`) |
 | Build a stack from an empty namespace | [cka-mixed-drill/](cka-mixed-drill/) |
 | December weeks 6–8 dress rehearsal | exam-sim 01 + 05, then weak-topic redo |

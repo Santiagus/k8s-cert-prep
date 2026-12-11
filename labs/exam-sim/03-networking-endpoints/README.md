@@ -33,4 +33,4 @@ Expect: Deployment Ready; Service `api` exists; endpoints non-empty.
 
 ## After the timer
 
-Compare with [solutions/](solutions/). Capture gaps in `cka/03-services-networking/notes.md`.
+Compare with [solutions/](solutions/). Capture gaps under **Gaps** in `cka/03-services-networking/README.md`.
